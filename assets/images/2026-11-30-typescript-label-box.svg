@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="330" fill="#fbfbfb"/>
+  <text x="400" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#2d3748">TypeScript는 상자에 붙인 이름표 검사원</text>
+
+  <!-- JS -->
+  <rect x="30" y="50" width="350" height="230" rx="14" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/>
+  <text x="205" y="78" text-anchor="middle" font-size="15" font-weight="bold" fill="#2d3748">JavaScript — 이름표 없는 상자</text>
+  <rect x="70" y="100" width="90" height="60" rx="8" fill="#fbfbfb" stroke="#2d3748" stroke-width="2"/>
+  <text x="115" y="136" text-anchor="middle" font-size="14" fill="#2d3748">10</text>
+  <rect x="250" y="100" width="90" height="60" rx="8" fill="#fbfbfb" stroke="#2d3748" stroke-width="2"/>
+  <text x="295" y="136" text-anchor="middle" font-size="14" fill="#2d3748">'20'</text>
+  <text x="205" y="136" text-anchor="middle" font-size="22" fill="#2d3748">+</text>
+  <line x1="205" y1="170" x2="205" y2="198" stroke="#2d3748" stroke-width="2.2" marker-end="url(#a)"/>
+  <text x="205" y="222" text-anchor="middle" font-size="14" font-weight="bold" fill="#dd6b20">'1020' (이상한 결과)</text>
+  <text x="205" y="250" text-anchor="middle" font-size="12" fill="#5B6884">실행해 봐야 알아요 (런타임)</text>
+
+  <!-- TS -->
+  <rect x="420" y="50" width="350" height="230" rx="14" fill="#2b6cb0" opacity="0.1" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="595" y="78" text-anchor="middle" font-size="15" font-weight="bold" fill="#2b6cb0">TypeScript — 이름표 붙은 상자</text>
+  <rect x="455" y="100" width="100" height="60" rx="8" fill="#fbfbfb" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="505" y="119" text-anchor="middle" font-size="11" fill="#2b6cb0">number</text>
+  <text x="505" y="144" text-anchor="middle" font-size="14" fill="#2d3748">10</text>
+  <rect x="625" y="100" width="100" height="60" rx="8" fill="#fbfbfb" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="675" y="119" text-anchor="middle" font-size="11" fill="#2b6cb0">number</text>
+  <text x="675" y="144" text-anchor="middle" font-size="14" fill="#dd6b20">'20' ✕</text>
+  <text x="590" y="136" text-anchor="middle" font-size="22" fill="#2d3748">+</text>
+  <line x1="590" y1="170" x2="590" y2="198" stroke="#2d3748" stroke-width="2.2" marker-end="url(#a)"/>
+  <text x="590" y="222" text-anchor="middle" font-size="14" font-weight="bold" fill="#2b6cb0">"이름표가 달라요!" 빨간 줄</text>
+  <text x="590" y="250" text-anchor="middle" font-size="12" fill="#5B6884">실행 전에 알려줘요 (컴파일)</text>
+
+  <text x="400" y="312" text-anchor="middle" font-size="12" fill="#5B6884">이름표(타입)는 실행 전에 검사하고, 실행할 때는 JS로 번역되어 사라져요.</text>
+</svg>

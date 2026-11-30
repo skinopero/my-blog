@@ -1,0 +1,135 @@
+<div id="tsbasic-quiz">
+<div class="qz-q" data-idx="1">
+<div class="qz-head"><span class="qz-num">1</span><span class="qz-text">TypeScript가 JavaScript와 가장 크게 다른 점은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">브라우저에서 .ts 파일을 그대로 실행할 수 있다</button>
+<button class="qz-opt" data-correct="true">변수, 매개변수, 반환값의 타입을 정해 두고 <b>실행하기 전(컴파일 시점)</b>에 오류를 잡아 준다</button>
+<button class="qz-opt">실행 속도가 JavaScript보다 훨씬 빠르다</button>
+<button class="qz-opt">변수에 어떤 자료형이든 자유롭게 넣을 수 있다</button>
+</div>
+<div class="qz-explain">JS는 동적 타입이라 <code>10 + '20'</code>이 에러 없이 <code>'1020'</code>이 된다. TS는 정적 타입이라 컴파일 시점에 타입 오류를 발생시킨다. .ts는 브라우저나 Node.js가 직접 이해하지 못해서 <code>tsc</code>로 JS로 번역해서 쓴다.</div>
+</div>
+<div class="qz-q" data-idx="2">
+<div class="qz-head"><span class="qz-num">2</span><span class="qz-text"><code>let age = 20;</code>처럼 타입을 적지 않았는데도 TS가 <code>number</code>로 판단하는 기능의 이름은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">타입 주석</button>
+<button class="qz-opt" data-correct="true">타입 추론</button>
+<button class="qz-opt">타입 별칭</button>
+<button class="qz-opt">타입 캐스팅</button>
+</div>
+<div class="qz-explain">변수명 뒤에 <code>: 타입</code>을 적는 것이 타입 주석이고, 초기값을 보고 TS가 알아서 타입을 정하는 것이 타입 추론이다.</div>
+</div>
+<div class="qz-q" data-idx="3">
+<div class="qz-head"><span class="qz-num">3</span><span class="qz-text">객체 타입에서 <code>readonly id: number</code>와 <code>email?: string</code>의 의미를 바르게 짝지은 것은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">readonly: 선택 속성 / ?: 읽기 전용</button>
+<button class="qz-opt" data-correct="true">readonly: 값을 수정할 수 없음 / ?: 있어도 되고 없어도 되는 선택 속성</button>
+<button class="qz-opt">readonly: 외부에서 안 보임 / ?: null만 가능</button>
+<button class="qz-opt">둘 다 속성을 삭제할 수 있다는 뜻이다</button>
+</div>
+<div class="qz-explain"><code>readonly</code>는 처음 정한 뒤 수정할 수 없고(Java의 <code>final</code>과 비슷), <code>?</code>가 붙은 속성은 생략해도 된다. 정의하지 않은 속성(<code>menu.price</code> 등)은 추가할 수 없다.</div>
+</div>
+<div class="qz-q" data-idx="4">
+<div class="qz-head"><span class="qz-num">4</span><span class="qz-text"><code>let test: any = 'hi'; test = 20; test.toUpperCase();</code>를 실행하면 어떻게 되는가?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">컴파일 시점에 에러가 발생한다</button>
+<button class="qz-opt">'20'이 대문자로 변환되어 출력된다</button>
+<button class="qz-opt" data-correct="true">컴파일은 통과하지만 실행 시점(런타임)에 에러가 발생한다</button>
+<button class="qz-opt">아무 일도 일어나지 않는다</button>
+</div>
+<div class="qz-explain"><code>any</code>는 타입 검사를 포기하는 것이라 컴파일러가 막아 주지 않는다. 숫자 20에는 <code>toUpperCase</code>가 없으니 실행해야 에러가 난다. TS를 쓰는 이유를 포기하는 셈이다.</div>
+</div>
+<div class="qz-q" data-idx="5">
+<div class="qz-head"><span class="qz-num">5</span><span class="qz-text">외부 API 응답처럼 타입을 미리 알 수 없는 값을 받을 때 <code>any</code> 대신 <code>unknown</code>을 쓰는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">unknown은 어떤 값도 넣을 수 없어서 가장 안전하기 때문이다</button>
+<button class="qz-opt">unknown은 실행 속도가 더 빠르기 때문이다</button>
+<button class="qz-opt" data-correct="true">어떤 값이든 받을 수 있지만, 사용하기 전에 <code>typeof</code> 등으로 타입을 확인해야 해서 안전하기 때문이다</button>
+<button class="qz-opt">unknown은 타입 검사를 하지 않기 때문이다</button>
+</div>
+<div class="qz-explain">unknown은 "안전한 any"다. <code>if (typeof test2 === 'string')</code> 안에서는 string이 확실하므로 <code>toUpperCase()</code>를 쓸 수 있고, 확인 없이 쓰면 컴파일 에러가 난다.</div>
+</div>
+<div class="qz-q" data-idx="6">
+<div class="qz-head"><span class="qz-num">6</span><span class="qz-text"><code>type Person = {name, age}</code>, <code>type Student = {school, salary}</code>일 때 <code>type StudentPerson = Person &amp; Student</code>의 값이 가져야 하는 속성은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">name, age 중 하나만</button>
+<button class="qz-opt">Person의 속성이거나 Student의 속성 중 하나의 묶음</button>
+<button class="qz-opt" data-correct="true">name, age, school, salary 네 개 모두</button>
+<button class="qz-opt">공통된 속성만 (이 경우 없음)</button>
+</div>
+<div class="qz-explain">인터섹션(<code>&amp;</code>)은 "A이면서 동시에 B"라서 두 타입의 속성을 전부 가진 새 타입이 된다. 하나라도 빠지면 컴파일 에러다. 반대로 유니온(<code>|</code>)은 "A이거나 B"다.</div>
+</div>
+<div class="qz-q" data-idx="7">
+<div class="qz-head"><span class="qz-num">7</span><span class="qz-text"><code>function printUserName(user: User | null)</code>에서 <code>if (user === null) { ...; return; }</code> 아래 줄에서 <code>user.name</code>을 안전하게 쓸 수 있는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">null은 원래 name 속성을 가지고 있기 때문이다</button>
+<button class="qz-opt" data-correct="true">null 검사 후 return하면, 그 아래에서는 TS가 user를 User로 확정해 주기 때문이다</button>
+<button class="qz-opt">유니온 타입은 첫 번째 타입으로 자동 변환되기 때문이다</button>
+<button class="qz-opt">런타임에는 타입 검사를 하지 않기 때문이다</button>
+</div>
+<div class="qz-explain">값이 없을 수도 있는 경우를 <code>타입 | null</code>로 표현한다. 조건문으로 null을 걸러내면 이후 코드에서는 타입이 좁혀진다(타입 좁히기). <code>strict: true</code>일 때 null 체크가 엄격하게 적용된다.</div>
+</div>
+<div class="qz-q" data-idx="8">
+<div class="qz-head"><span class="qz-num">8</span><span class="qz-text"><code>function getFirst&lt;T&gt;(list: T[]): T</code>에 <code>Member[]</code>를 넘기면 반환 타입은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">any</button>
+<button class="qz-opt">T (그대로 T로 남는다)</button>
+<button class="qz-opt">Member[]</button>
+<button class="qz-opt" data-correct="true">Member</button>
+</div>
+<div class="qz-explain">제네릭은 호출 시점에 T가 정해진다. <code>Member[]</code>를 넘기면 T는 <code>Member</code>가 되어 반환 타입도 <code>Member</code>다. Java의 <code>List&lt;MemberDTO&gt;</code>와 같은 개념이며, any와 달리 타입 정보가 유지된다.</div>
+</div>
+<button class="qz-reset" id="tsbasic-reset-btn">다시 풀기</button>
+</div>
+<style>
+#tsbasic-quiz{margin:1.5rem 0;font-family:inherit}
+#tsbasic-quiz .qz-q{border:2px solid #2B180A;border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1.1rem;background:#fff}
+#tsbasic-quiz .qz-head{display:flex;align-items:center;gap:.6rem;font-weight:800;margin-bottom:.9rem;font-size:1.02rem}
+#tsbasic-quiz .qz-num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #2B180A;font-size:.85rem;flex:none}
+#tsbasic-quiz .qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#tsbasic-quiz .qz-opt{text-align:left;padding:.65rem .9rem;border:2px solid #ccc;border-radius:8px;background:#fafafa;cursor:pointer;font-size:.9rem;font-family:inherit;color:#2B180A;transition:transform .1s}
+#tsbasic-quiz .qz-opt:hover{border-color:#FF2E88}
+#tsbasic-quiz .qz-q.answered .qz-opt{cursor:default;pointer-events:none}
+#tsbasic-quiz .qz-opt.qz-correct{background:#dff5e6;border-color:#188A5E;font-weight:800}
+#tsbasic-quiz .qz-opt.qz-wrong{background:#fde2e2;border-color:#E0554E}
+#tsbasic-quiz .qz-explain{display:none;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed #E2C89F;font-size:.9rem;line-height:1.7;color:#5C4025}
+#tsbasic-quiz .qz-q.answered .qz-explain{display:block}
+#tsbasic-quiz .qz-reset{display:block;margin:.5rem auto 0;padding:.6rem 1.4rem;border:2px solid #2B180A;border-radius:999px;background:#FFDD7A;font-weight:800;cursor:pointer;font-family:inherit}
+@media (max-width:520px){#tsbasic-quiz .qz-opts{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var quiz = document.getElementById('tsbasic-quiz');
+  if (!quiz) return;
+  var questions = quiz.querySelectorAll('.qz-q');
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.qz-opt');
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        var isCorrect = btn.getAttribute('data-correct') === 'true';
+        if (isCorrect) {
+          btn.classList.add('qz-correct');
+        } else {
+          btn.classList.add('qz-wrong');
+          var correctBtn = q.querySelector('[data-correct="true"]');
+          if (correctBtn) correctBtn.classList.add('qz-correct');
+        }
+      });
+    });
+  });
+  var resetBtn = document.getElementById('tsbasic-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      questions.forEach(function(q){
+        q.classList.remove('answered');
+        q.querySelectorAll('.qz-opt').forEach(function(btn){
+          btn.classList.remove('qz-correct', 'qz-wrong');
+        });
+      });
+      quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>
