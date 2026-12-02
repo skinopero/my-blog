@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | escape }} &#9733; 개발 오이데~</title>
+<title>{{ page.title | escape }} &#9733; {{ site.title }}</title>
 <meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 150 }}">
-<meta name="theme-color" content="#FF2E88">
+<meta name="theme-color" content="#FF5FA2">
 <meta name="color-scheme" content="light only">
 
 <meta property="og:type" content="article">
@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F406;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Gothic+A1:wght@400;500;700;800&family=Gaegu:wght@400;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Gothic+A1:wght@400;500;700;800&family=Jua&family=Gaegu:wght@400;700&family=Share+Tech+Mono&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <style>
 /* ══════════════════════════════════════════════════════════
@@ -915,6 +915,7 @@ h1.post-title {
   .post-sticker { transform: none; padding: 1.5rem 1.1rem 1.35rem; }
 }
 </style>
+<link rel="stylesheet" href="{{ "/assets/css/lovelove.css" | relative_url }}">
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -1070,16 +1071,9 @@ h1.post-title {
 
 
 <!-- ══════════════ TOP BAR ══════════════ -->
-<div class="bar">
-  <div class="run" aria-hidden="true">
-    <span>&#9733; 개발 오이데~ &#9733; git &amp; github &#9733; 첫 배포 성공 &#9733; react 공부중 &#9733; 독학 1주차 &#9733; commit or die &#9733;</span>
-    <span>&#9733; 개발 오이데~ &#9733; git &amp; github &#9733; 첫 배포 성공 &#9733; react 공부중 &#9733; 독학 1주차 &#9733; commit or die &#9733;</span>
-  </div>
-</div>
-
 <header class="post-hero leopard">
   <div class="wrap">
-    <a class="home-chip" href="{{ '/' | relative_url }}">&larr; <span class="home-chip-thin">개발</span> 오이데~</a>
+    <a class="home-chip" href="{{ '/' | relative_url }}">&larr; {{ site.title }}</a>
     <div class="post-sticker">
       <span class="tape a leopard-sm" aria-hidden="true"></span>
       <span class="tape b leopard-sm" aria-hidden="true"></span>
@@ -1093,13 +1087,6 @@ h1.post-title {
   </div>
 </header>
 
-<div class="bar alt">
-  <div class="run" aria-hidden="true">
-    <span>&#9829; git init &#9829; git add . &#9829; git commit -m &#9829; git push origin main &#9829; git branch &#9829; git merge &#9829;</span>
-    <span>&#9829; git init &#9829; git add . &#9829; git commit -m &#9829; git push origin main &#9829; git branch &#9829; git merge &#9829;</span>
-  </div>
-</div>
-
 <main>
   <div class="wrap">
     <article class="paper">
@@ -1111,17 +1098,9 @@ h1.post-title {
   </div>
 </main>
 
-<div class="bar">
-  <div class="run" aria-hidden="true">
-    <span>&#9733; thank you for reading &#9733; 또 놀러와 &#9733; commit 자주 하기 &#9733; 다음 글도 기대해줘 &#9733;</span>
-    <span>&#9733; thank you for reading &#9733; 또 놀러와 &#9733; commit 자주 하기 &#9733; 다음 글도 기대해줘 &#9733;</span>
-  </div>
-</div>
-
 <footer class="leopard">
   <div class="wrap">
     <div class="thx">THANK YOU &#9733;</div>
-    <div class="fine">&copy; 2026 SEOYEON &middot; MADE WITH GIT &amp; GLITTER</div>
   </div>
 </footer>
 
@@ -1136,7 +1115,7 @@ h1.post-title {
   var parts = [];
   var w = 0, h = 0, dpr = 1, raf = null;
 
-  var COLORS = ['#FFDD7A', '#FF2E88', '#FFFFFF', '#B6E63E', '#3FD8E0', '#E8AE2C'];
+  var COLORS = ['#FF5FA2', '#FFB3D1', '#FFFFFF', '#FFD23F', '#FFE1ED', '#FF8FBE'];
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);

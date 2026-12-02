@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if include.archive %}전체 기록 · {% elsif include.quizlist %}퀴즈 · {% elsif include.mistakelist %}오답노트 · {% elsif include.gamelist %}바이브코딩 게임 · {% elsif include.picturebooklist %}그림책 · {% elsif include.category %}{{ include.category }} · {% endif %}개발 오이데~ &#127925; {{ site.title }}</title>
+<title>{% if include.archive %}전체 기록 · {% elsif include.quizlist %}퀴즈 · {% elsif include.mistakelist %}오답노트 · {% elsif include.gamelist %}바이브코딩 게임 · {% elsif include.picturebooklist %}그림책 · {% elsif include.category %}{{ include.category }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="독학 개발자의 반짝반짝 성장기. Git, 배포, React 공부 일기.">
-<meta name="theme-color" content="#FF2E88">
+<meta name="theme-color" content="#FF5FA2">
 <meta name="color-scheme" content="light only">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="{% if include.category %}{{ include.category }} · {% endif %}개발 오이데~ &#127925;">
+<meta property="og:title" content="{% if include.category %}{{ include.category }} · {% endif %}{{ site.title }}">
 <meta property="og:description" content="독학 개발자의 반짝반짝 성장기.">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐆</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Gothic+A1:wght@400;500;700;800&family=Jua&family=Gaegu:wght@400;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Gothic+A1:wght@400;500;700;800&family=Jua&family=Gaegu:wght@400;700&family=Share+Tech+Mono&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <style>
 /* ══════════════════════════════════════════════════════════
@@ -792,6 +792,7 @@ footer .fine {
   .bar .run { width: auto; overflow-x: auto; }
 }
 </style>
+<link rel="stylesheet" href="{{ "/assets/css/lovelove.css" | relative_url }}">
 </head>
 <body>
 <!-- ══════════════ 🎨 직접 그린 갸루 스티커 (SVG 스프라이트) ══════════════
@@ -952,22 +953,15 @@ footer .fine {
 
 
 <!-- ══════════════ TOP BAR ══════════════ -->
-<div class="bar">
-  <div class="run" aria-hidden="true">
-    <span>★ 개발 오이데~ ★ git &amp; github ★ 첫 배포 성공 ★ react 공부중 ★ 독학 1주차 ★ commit or die ★</span>
-    <span>★ 개발 오이데~ ★ git &amp; github ★ 첫 배포 성공 ★ react 공부중 ★ 독학 1주차 ★ commit or die ★</span>
-  </div>
-</div>
-
 <!-- ══════════════ HERO ══════════════ -->
 <header class="hero leopard">
   <div class="deco-layer" aria-hidden="true">
-    <span class="deco" style="left:3.5%; top:10%; --rot:-14deg; width:74px; height:74px;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-gy-blonde"/></svg></span>
+    <span class="deco" style="left:3.5%; top:10%; --rot:-14deg; width:74px; height:74px;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-heart"/></svg></span>
     <span class="deco" style="left:10%;  top:48%; --rot:10deg;  width:56px; height:56px; animation-delay:.6s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-lipstick"/></svg></span>
     <span class="deco" style="left:2.5%; top:74%; --rot:-8deg;  width:58px; height:58px; animation-delay:1.2s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-polish"/></svg></span>
-    <span class="deco" style="right:4%;  top:12%; --rot:12deg;  width:74px; height:74px; animation-delay:.3s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-gy-twin"/></svg></span>
+    <span class="deco" style="right:4%;  top:12%; --rot:12deg;  width:74px; height:74px; animation-delay:.3s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-star"/></svg></span>
     <span class="deco" style="right:10%; top:46%; --rot:-10deg; width:60px; height:60px; animation-delay:.9s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-heel"/></svg></span>
-    <span class="deco" style="right:3%;  top:74%; --rot:8deg;   width:70px; height:70px; animation-delay:1.5s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-gy-shades"/></svg></span>
+    <span class="deco" style="right:3%;  top:74%; --rot:8deg;   width:70px; height:70px; animation-delay:1.5s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-bow"/></svg></span>
     <span class="deco" style="left:21%;  top:4%;  --rot:-18deg; width:44px; height:44px; animation-delay:1.8s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-star"/></svg></span>
     <span class="deco" style="right:23%; top:5%;  --rot:16deg;  width:40px; height:40px; animation-delay:2.1s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-heart"/></svg></span>
     <span class="deco" style="left:25%;  bottom:5%;--rot:14deg; width:46px; height:46px; animation-delay:.5s;"><svg class="ic" viewBox="0 0 100 100"><use href="#s-bow"/></svg></span>
@@ -978,36 +972,30 @@ footer .fine {
       <span class="tape t1 leopard-sm" aria-hidden="true"></span>
       <span class="tape t2 leopard-sm" aria-hidden="true"></span>
 
-      <div class="eyebrow">DEV DIARY ★ EST.2026</div>
-      <h1 class="big kr">개발<span class="l2">오이데~<span class="note">&#127925;</span></span></h1>
-      <p class="kr">독학 개발자의 반짝반짝 성장기</p>
-      <p class="hand">깃도 배우고, 배포도 하고, 꾸미는 것도 포기 못 함 ♡</p>
-
-      <div class="badges">
-        <span class="badge pink">독학 1주차</span>
-        <span class="badge gold">GIT &amp; GITHUB</span>
-        <span class="badge lime">첫 배포 완료</span>
-        <span class="badge aqua">REACT 공부중</span>
+      <div class="hero-in">
+        <div class="hero-text">
+          <div class="eyebrow">DEV DIARY ♡ EST.2026</div>
+          <h1 class="big kr">{{ site.title }}</h1>
+        </div>
+        <img class="ll ll-monkey" src="{{ '/assets/images/ll-monkey.png' | relative_url }}" alt="" aria-hidden="true">
+        <img class="ll ll-heart" src="{{ '/assets/images/ll-heart.png' | relative_url }}" alt="" aria-hidden="true">
+        <img class="ll ll-star" src="{{ '/assets/images/ll-star.png' | relative_url }}" alt="" aria-hidden="true">
+        <img class="ll ll-berry" src="{{ '/assets/images/ll-berry.png' | relative_url }}" alt="" aria-hidden="true">
+        <img class="ll ll-leo" src="{{ '/assets/images/ll-leo.png' | relative_url }}" alt="" aria-hidden="true">
+        <img class="ll ll-star2" src="{{ '/assets/images/ll-star2.png' | relative_url }}" alt="" aria-hidden="true">
       </div>
     </div>
   </div>
 </header>
 
 <div class="wrap deco-strip" aria-hidden="true">
-  <span class="dc pink"><svg class="ic" viewBox="0 0 100 100"><use href="#s-gy-blonde"/></svg></span>
+  <span class="dc pink"><img class="ico" src="{{ '/assets/images/ll-berry.png' | relative_url }}" alt=""></span>
   <span class="dc gold"><svg class="ic" viewBox="0 0 100 100"><use href="#s-star"/></svg></span>
   <span class="dc "><svg class="ic" viewBox="0 0 100 100"><use href="#s-lipstick"/></svg></span>
   <span class="dc lime"><svg class="ic" viewBox="0 0 100 100"><use href="#s-bow"/></svg></span>
   <span class="dc aqua"><svg class="ic" viewBox="0 0 100 100"><use href="#s-crown"/></svg></span>
   <span class="dc pink"><svg class="ic" viewBox="0 0 100 100"><use href="#s-kiss"/></svg></span>
-  <span class="dc gold"><svg class="ic" viewBox="0 0 100 100"><use href="#s-gy-twin"/></svg></span>
-</div>
-
-<div class="bar alt">
-  <div class="run" aria-hidden="true">
-    <span>♥ git init ♥ git add . ♥ git commit -m ♥ git push origin main ♥ git branch ♥ git merge ♥</span>
-    <span>♥ git init ♥ git add . ♥ git commit -m ♥ git push origin main ♥ git branch ♥ git merge ♥</span>
-  </div>
+  <span class="dc gold"><img class="ico" src="{{ '/assets/images/ll-heart.png' | relative_url }}" alt=""></span>
 </div>
 
 <!-- ══════════════ MAIN ══════════════ -->
@@ -1051,7 +1039,7 @@ footer .fine {
             <h3>{{ quiz.title | escape }}</h3>
             <p>{{ quiz.excerpt | strip_html | strip_newlines | truncate: 110 }}</p>
             <span class="more">풀어보기 →</span>
-            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-gy-blonde', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
+            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-bow', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
           </a>
 {% endfor %}
 {% else %}
@@ -1078,7 +1066,7 @@ footer .fine {
             <h3>{{ mistake.title | escape }}</h3>
             <p>{{ mistake.excerpt | strip_html | strip_newlines | truncate: 110 }}</p>
             <span class="more">다시 보기 →</span>
-            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-gy-blonde', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
+            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-bow', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
           </a>
 {% endfor %}
 {% else %}
@@ -1105,7 +1093,7 @@ footer .fine {
             <h3>{{ game.title | escape }}</h3>
             <p>{{ game.excerpt | strip_html | strip_newlines | truncate: 110 }}</p>
             <span class="more">자세히 보기 →</span>
-            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-gy-blonde', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
+            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-bow', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
           </a>
 {% endfor %}
 {% else %}
@@ -1132,7 +1120,7 @@ footer .fine {
             <h3>{{ picturebook.title | escape }}</h3>
             <p>{{ picturebook.excerpt | strip_html | strip_newlines | truncate: 110 }}</p>
             <span class="more">그림책 보러가기 →</span>
-            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-gy-blonde', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
+            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-bow', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
           </a>
 {% endfor %}
 {% else %}
@@ -1164,7 +1152,7 @@ footer .fine {
             <h3>{{ post.title | escape }}</h3>
             <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 110 }}</p>
             <span class="more">READ MORE →</span>
-            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-gy-blonde', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
+            <span class="dc st" aria-hidden="true"><svg class="ic" viewBox="0 0 100 100"><use href="#{% cycle 'sticker': 's-bow', 's-star', 's-heart', 's-polish', 's-kiss' %}"/></svg></span>
           </a>
 {% endfor %}
 {% else %}
@@ -1186,7 +1174,7 @@ footer .fine {
         <section class="box">
           <div class="cap"><b>★</b> PROFILE <svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-mirror"/></svg></div>
           <div class="in puri">
-            <div class="photo leopard-sm"><span><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-gy-blonde"/></svg></span></div>
+            <div class="photo leopard-sm"><img class="photo-monkey" src="{{ '/assets/images/profile-monkey.webp' | relative_url }}" alt="프로필 원숭이"></div>
             <div class="nm">서연</div>
             <div class="id">@seoyeon.dev</div>
             <p class="bio">독학으로 코딩 배우는 중!<br>예쁜 코드보다 예쁜 화면이 먼저야 ♡</p>
@@ -1240,7 +1228,7 @@ footer .fine {
           <div class="in cnt">
             <a class="hits" href="https://hits.sh/skinopero.github.io/my-blog/" target="_blank" rel="noopener" title="방문자 수 자세히 보기">
               <img id="hitsImg" alt="오늘 / 전체 방문자 수"
-                   src="https://hits.sh/skinopero.github.io/my-blog.svg?view=today-total&amp;style=for-the-badge&amp;label=TODAY&amp;color=ff2e88&amp;labelColor=2b180a">
+                   src="https://hits.sh/skinopero.github.io/my-blog.svg?view=today-total&amp;style=for-the-badge&amp;label=TODAY&amp;color=d27a9a&amp;labelColor=4a3442">
             </a>
             <small id="visitLabel">오늘 / 전체 &#9829;</small>
           </div>
@@ -1251,17 +1239,9 @@ footer .fine {
   </div>
 </main>
 
-<div class="bar">
-  <div class="run" aria-hidden="true">
-    <span>★ thank you for visiting ★ 또 놀러와 ★ commit 자주 하기 ★ 다음 글도 기대해줘 ★</span>
-    <span>★ thank you for visiting ★ 또 놀러와 ★ commit 자주 하기 ★ 다음 글도 기대해줘 ★</span>
-  </div>
-</div>
-
 <footer class="leopard">
   <div class="wrap">
     <div class="thx">THANK YOU ★</div>
-    <div class="fine">© 2026 SEOYEON · MADE WITH GIT &amp; GLITTER</div>
   </div>
 </footer>
 
@@ -1276,7 +1256,7 @@ footer .fine {
   var parts = [];
   var w = 0, h = 0, dpr = 1, raf = null;
 
-  var COLORS = ['#FFDD7A', '#FF2E88', '#FFFFFF', '#B6E63E', '#3FD8E0', '#E8AE2C'];
+  var COLORS = ['#FF5FA2', '#FFB3D1', '#FFFFFF', '#FFD23F', '#FFE1ED', '#FF8FBE'];
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
