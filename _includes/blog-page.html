@@ -792,7 +792,7 @@ footer .fine {
   .bar .run { width: auto; overflow-x: auto; }
 }
 </style>
-<link rel="stylesheet" href="{{ "/assets/css/lovelove.css" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/css/lovelove.css" | relative_url }}?v={{ site.time | date: "%s" }}">
 </head>
 <body>
 <!-- ══════════════ 🎨 직접 그린 갸루 스티커 (SVG 스프라이트) ══════════════
@@ -933,7 +933,7 @@ footer .fine {
 
 <canvas id="glitterCanvas" aria-hidden="true"></canvas>
 
-<button class="fx-toggle pop-btn" id="fx" type="button" aria-label="하트 팡!" title="눌러 보세요 ♡" data-berry="{{ '/assets/images/ll-berry.png' | relative_url }}"><img src="{{ '/assets/images/profile-monkey.webp' | relative_url }}" alt=""></button>
+<button class="fx-toggle pop-btn" id="fx" type="button" aria-label="하트 팡!" title="눌러 보세요 ♡" data-berry="{{ '/assets/images/ll-berry.png' | relative_url }}"><img src="{{ '/assets/images/profile-monkey.webp' | relative_url }}" alt="" width="46" height="46" style="width:46px;height:46px;object-fit:cover;object-position:50% 22%;border-radius:50%"></button>
 
 <!-- 🎵 싸이월드st BGM — assets/bgm.mp3 파일을 넣으면 재생됩니다 -->
 <div class="bgm" id="bgm">

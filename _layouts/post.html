@@ -915,7 +915,7 @@ h1.post-title {
   .post-sticker { transform: none; padding: 1.5rem 1.1rem 1.35rem; }
 }
 </style>
-<link rel="stylesheet" href="{{ "/assets/css/lovelove.css" | relative_url }}">
+<link rel="stylesheet" href="{{ "/assets/css/lovelove.css" | relative_url }}?v={{ site.time | date: "%s" }}">
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -1053,7 +1053,7 @@ h1.post-title {
 </defs></svg>
 <canvas id="glitterCanvas" aria-hidden="true"></canvas>
 
-<button class="fx-toggle pop-btn" id="fx" type="button" aria-label="하트 팡!" title="눌러 보세요 ♡" data-berry="{{ '/assets/images/ll-berry.png' | relative_url }}"><img src="{{ '/assets/images/profile-monkey.webp' | relative_url }}" alt=""></button>
+<button class="fx-toggle pop-btn" id="fx" type="button" aria-label="하트 팡!" title="눌러 보세요 ♡" data-berry="{{ '/assets/images/ll-berry.png' | relative_url }}"><img src="{{ '/assets/images/profile-monkey.webp' | relative_url }}" alt="" width="46" height="46" style="width:46px;height:46px;object-fit:cover;object-position:50% 22%;border-radius:50%"></button>
 <div class="bgm" id="bgm">
   <button class="bgm-btn" id="bgmBtn" aria-label="음악 재생">&#9654;</button>
   <div class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
