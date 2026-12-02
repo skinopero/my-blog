@@ -976,7 +976,8 @@ footer .fine {
           <div class="eyebrow">DEV DIARY ♡ EST.2026</div>
           <h1 class="big kr">{{ site.title }}</h1>
         </div>
-        <img class="ll ll-monkey" src="{{ '/assets/images/ll-monkey.png' | relative_url }}" alt="" aria-hidden="true">
+        <img class="ll ll-monkey" id="monkey" src="{{ '/assets/images/ll-monkey.png' | relative_url }}" alt="원숭이 (눌러 보세요)" role="button" tabindex="0" title="눌러 보세요 ♡">
+        <span class="monkey-talk" id="monkeyTalk" role="status" aria-live="polite"></span>
         <img class="ll ll-heart" src="{{ '/assets/images/ll-heart.png' | relative_url }}" alt="" aria-hidden="true">
         <img class="ll ll-star" src="{{ '/assets/images/ll-star.png' | relative_url }}" alt="" aria-hidden="true">
         <img class="ll ll-berry" src="{{ '/assets/images/ll-berry.png' | relative_url }}" alt="" aria-hidden="true">
@@ -1353,6 +1354,44 @@ footer .fine {
     if (reduce.matches) return;      /* 움직임 줄이기 설정이면 버튼만 살짝 */
     var r = btn.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2);
+  });
+  window.heartPop = function (x, y) { if (!reduce.matches) burst(x, y); };
+})();
+</script>
+<script>
+/* 🐒 맨 위 원숭이 — 누르면 폴짝 뛰고, 말풍선으로 한마디 하고, 하트가 팡! */
+(function () {
+  var m = document.getElementById('monkey');
+  var talk = document.getElementById('monkeyTalk');
+  if (!m || !talk) return;
+  var lines = ['안녕 ♡', '오늘도 공부 화이팅!', '커밋은 했어?', '놀아줘서 고마워 ♡', '헤헤 간지러워~', '리액트 어렵지? 같이 하자!', '물 마시고 해 ♡'];
+  var dizzy = '그만~ 어지러워 @_@';
+  var n = 0, last = -1, hideT = null;
+
+  function say(text) {
+    talk.textContent = text;
+    talk.classList.remove('show'); void talk.offsetWidth; talk.classList.add('show');
+    clearTimeout(hideT);
+    hideT = setTimeout(function () { talk.classList.remove('show'); }, 2200);
+  }
+  function poke() {
+    n++;
+    m.classList.remove('jump', 'spin'); void m.offsetWidth;
+    var text;
+    if (n % 6 === 0) { m.classList.add('spin'); text = dizzy; }
+    else {
+      m.classList.add('jump');
+      var i; do { i = (Math.random() * lines.length) | 0; } while (i === last && lines.length > 1);
+      last = i; text = lines[i];
+    }
+    say(text);
+    var r = m.getBoundingClientRect();
+    if (window.heartPop) window.heartPop(r.left + r.width / 2, r.top + r.height * 0.35);
+  }
+  m.addEventListener('click', poke);
+  m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
+  m.addEventListener('animationend', function (e) {
+    if (e.animationName === 'monkey-jump' || e.animationName === 'monkey-spin') m.classList.remove('jump', 'spin');
   });
 })();
 </script>

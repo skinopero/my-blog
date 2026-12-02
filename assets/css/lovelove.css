@@ -696,3 +696,63 @@ h1.post-title { font-family: var(--f-disp); font-weight: 400; color: var(--ink);
   .season-art *, .season-fx { animation: none !important; }
   .season-fx { display: none; }
 }
+
+/* ══════════════ 🐒 누르면 반응하는 원숭이 ══════════════ */
+.hero .ll-monkey { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hero .ll-monkey:hover { animation: monkey-wiggle .8s ease-in-out infinite; }
+.hero .ll-monkey:focus-visible { outline: 3px dotted var(--hotpink); outline-offset: 4px; border-radius: 30px; }
+.hero .ll-monkey.jump { animation: monkey-jump .7s cubic-bezier(.3, 1.4, .5, 1); }
+.hero .ll-monkey.spin { animation: monkey-spin .9s ease-in-out; }
+@keyframes monkey-wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg) translateY(-3px); }
+}
+@keyframes monkey-jump {
+  0%   { transform: translateY(0) scale(1, 1); }
+  18%  { transform: translateY(4px) scale(1.08, .88); }
+  45%  { transform: translateY(-34px) scale(.94, 1.08) rotate(-4deg); }
+  70%  { transform: translateY(0) scale(1.06, .94); }
+  85%  { transform: translateY(-6px) scale(.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes monkey-spin {
+  0%   { transform: rotate(0); }
+  60%  { transform: rotate(380deg) scale(.92); }
+  80%  { transform: rotate(350deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 말풍선 */
+.monkey-talk {
+  position: absolute;
+  right: 120px; top: -18px;
+  z-index: 4;
+  max-width: 200px;
+  padding: .45rem .9rem .35rem;
+  font: 400 .95rem/1.3 "Jua", sans-serif;
+  color: var(--magenta);
+  background: #fff;
+  border: 3px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 0 0 2px var(--pinkmid), 0 6px 14px rgba(255, 95, 162, .2);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px) scale(.8);
+  transform-origin: 85% 100%;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.monkey-talk::after {
+  content: ""; position: absolute; right: 22px; bottom: -12px;
+  border: 8px solid transparent; border-top-color: #fff;
+  filter: drop-shadow(0 2px 0 var(--pinkmid));
+}
+.monkey-talk:empty { display: none; }
+.monkey-talk.show { opacity: 1; transform: translateY(0) scale(1); }
+@media (max-width: 680px) {
+  .monkey-talk { right: -6px; top: auto; bottom: 64px; max-width: 128px; white-space: normal; text-align: center; font-size: .85rem; transform-origin: 30% 100%; }
+  .monkey-talk::after { right: auto; left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .ll-monkey:hover, .hero .ll-monkey.jump, .hero .ll-monkey.spin { animation: none; }
+}
