@@ -933,9 +933,7 @@ footer .fine {
 
 <canvas id="glitterCanvas" aria-hidden="true"></canvas>
 
-<button class="fx-toggle" id="fx" aria-pressed="true">
-  <span class="pip" aria-hidden="true"></span> GLITTER
-</button>
+<button class="fx-toggle pop-btn" id="fx" type="button" aria-label="하트 팡!" title="눌러 보세요 ♡" data-berry="{{ '/assets/images/ll-berry.png' | relative_url }}"><img src="{{ '/assets/images/profile-monkey.webp' | relative_url }}" alt=""></button>
 
 <!-- 🎵 싸이월드st BGM — assets/bgm.mp3 파일을 넣으면 재생됩니다 -->
 <div class="bgm" id="bgm">
@@ -1246,17 +1244,19 @@ footer .fine {
 </footer>
 
 <script>
+/* 💗 하트 팡 버튼 — 오른쪽 위 원숭이 버튼을 누르면 하트·별·딸기·반짝이가 팡 터져 나온다 */
 (function () {
   var canvas = document.getElementById('glitterCanvas');
   var ctx = canvas.getContext('2d');
   var btn = document.getElementById('fx');
-
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var on = !reduce.matches;
+
+  var berry = new Image();
+  berry.src = btn.getAttribute('data-berry');
+
+  var COLORS = ['#FF5FA2', '#FFB3D1', '#FF8FBE', '#FFD23F', '#FFFFFF', '#E0307A'];
   var parts = [];
   var w = 0, h = 0, dpr = 1, raf = null;
-
-  var COLORS = ['#FF5FA2', '#FFB3D1', '#FFFFFF', '#FFD23F', '#FFE1ED', '#FF8FBE'];
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1265,38 +1265,14 @@ footer .fine {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function spawn(x, y, burst) {
-    return {
-      x: x, y: y,
-      r: 2.5 + Math.random() * 4.5,
-      vx: (Math.random() - 0.5) * (burst ? 1.8 : 0.4),
-      vy: burst ? (Math.random() - 0.5) * 1.8 : -(0.2 + Math.random() * 0.45),
-      life: 1,
-      decay: burst ? 0.02 : 0.005 + Math.random() * 0.005,
-      rot: Math.random() * Math.PI,
-      spin: (Math.random() - 0.5) * 0.09,
-      color: COLORS[(Math.random() * COLORS.length) | 0],
-      kind: Math.random()
-    };
-  }
-
-  /* 4각 반짝이 */
-  function sparkle(r) {
+  function heartShape(r) {
     ctx.beginPath();
-    for (var i = 0; i < 4; i++) {
-      var a = (Math.PI / 2) * i;
-      ctx.quadraticCurveTo(
-        Math.cos(a + Math.PI / 4) * r * 0.18,
-        Math.sin(a + Math.PI / 4) * r * 0.18,
-        Math.cos(a + Math.PI / 2) * r,
-        Math.sin(a + Math.PI / 2) * r
-      );
-    }
+    ctx.moveTo(0, r * 0.75);
+    ctx.bezierCurveTo(-r * 1.3, -r * 0.35, -r * 0.35, -r * 1.15, 0, -r * 0.35);
+    ctx.bezierCurveTo(r * 0.35, -r * 1.15, r * 1.3, -r * 0.35, 0, r * 0.75);
     ctx.closePath();
     ctx.fill();
   }
-
-  /* 5각 별 */
   function starShape(r) {
     ctx.beginPath();
     for (var i = 0; i < 10; i++) {
@@ -1308,71 +1284,75 @@ footer .fine {
     ctx.closePath();
     ctx.fill();
   }
-
-  function heartShape(r) {
+  function sparkle(r) {
     ctx.beginPath();
-    ctx.moveTo(0, r * 0.75);
-    ctx.bezierCurveTo(-r * 1.3, -r * 0.35, -r * 0.35, -r * 1.15, 0, -r * 0.35);
-    ctx.bezierCurveTo(r * 0.35, -r * 1.15, r * 1.3, -r * 0.35, 0, r * 0.75);
+    for (var i = 0; i < 4; i++) {
+      var a = (Math.PI / 2) * i;
+      ctx.quadraticCurveTo(
+        Math.cos(a + Math.PI / 4) * r * 0.18, Math.sin(a + Math.PI / 4) * r * 0.18,
+        Math.cos(a + Math.PI / 2) * r,        Math.sin(a + Math.PI / 2) * r
+      );
+    }
     ctx.closePath();
     ctx.fill();
   }
 
+  function burst(x, y) {
+    var n = 26;
+    for (var i = 0; i < n; i++) {
+      /* 주로 아래·왼쪽(화면 안쪽)으로 퍼지게 */
+      var a = Math.PI * (0.35 + Math.random() * 0.95);
+      var sp = 3 + Math.random() * 5.5;
+      var k = Math.random();
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.5,
+        r: 5 + Math.random() * 7,
+        rot: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 0.25,
+        life: 1, decay: 0.012 + Math.random() * 0.01,
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+        kind: k < 0.45 ? 'heart' : k < 0.7 ? 'star' : k < 0.85 ? 'berry' : 'sparkle'
+      });
+    }
+    if (!raf) { resize(); raf = requestAnimationFrame(frame); }
+  }
+
   function frame() {
     ctx.clearRect(0, 0, w, h);
-
-    if (on && parts.length < 95 && Math.random() < 0.55) {
-      parts.push(spawn(Math.random() * w, h + 14, false));
-    }
-
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i];
       p.x += p.vx; p.y += p.vy;
-      p.vy -= 0.0018;
-      p.life -= p.decay;
+      p.vy += 0.16; p.vx *= 0.985;
       p.rot += p.spin;
-      if (p.life <= 0 || p.y < -34) { parts.splice(i, 1); continue; }
+      p.life -= p.decay;
+      if (p.life <= 0 || p.y > h + 40) { parts.splice(i, 1); continue; }
 
       ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, p.life)) * 0.9;
-      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4));
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
-      if (p.kind < 0.45) sparkle(p.r * 1.7);
-      else if (p.kind < 0.78) starShape(p.r);
+      ctx.fillStyle = p.color;
+      if (p.kind === 'heart') heartShape(p.r);
+      else if (p.kind === 'star') starShape(p.r);
+      else if (p.kind === 'sparkle') sparkle(p.r * 1.6);
+      else if (berry.complete && berry.naturalWidth) ctx.drawImage(berry, -p.r * 1.2, -p.r * 1.2, p.r * 2.4, p.r * 2.4);
       else heartShape(p.r);
       ctx.restore();
     }
-
-    raf = requestAnimationFrame(frame);
+    if (parts.length) raf = requestAnimationFrame(frame);
+    else { raf = null; ctx.clearRect(0, 0, w, h); }
   }
-
-  function start() { if (!raf) { resize(); raf = requestAnimationFrame(frame); } }
-  function stop() {
-    if (raf) { cancelAnimationFrame(raf); raf = null; }
-    parts.length = 0;
-    ctx.clearRect(0, 0, w, h);
-  }
-
-  var last = 0;
-  window.addEventListener('pointermove', function (e) {
-    if (!on) return;
-    var now = performance.now();
-    if (now - last < 50) return;
-    last = now;
-    if (parts.length < 140) parts.push(spawn(e.clientX, e.clientY, true));
-  }, { passive: true });
 
   window.addEventListener('resize', function () { if (raf) resize(); });
 
   btn.addEventListener('click', function () {
-    on = !on;
-    btn.setAttribute('aria-pressed', String(on));
-    if (on) start(); else stop();
+    btn.classList.remove('popping');
+    void btn.offsetWidth;            /* 애니메이션 다시 시작 */
+    btn.classList.add('popping');
+    if (reduce.matches) return;      /* 움직임 줄이기 설정이면 버튼만 살짝 */
+    var r = btn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
   });
-
-  btn.setAttribute('aria-pressed', String(on));
-  if (on) start();
 })();
 </script>
 

@@ -546,3 +546,35 @@ h1.post-title { font-family: var(--f-disp); font-weight: 400; color: var(--ink);
 
 /* 스티커 줄 안의 그림 이모티콘 (딸기 · 호피 하트) */
 .dc .ico { display: block; width: 72%; height: 72%; object-fit: contain; }
+
+/* ── 하트 팡 버튼 (GLITTER 자리) — 원숭이 얼굴 동그라미 ── */
+.fx-toggle.pop-btn {
+  width: 52px; height: 52px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #FFE1ED;
+  cursor: pointer;
+}
+.pop-btn img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.pop-btn:hover { animation: pop-wiggle .6s ease-in-out; }
+.pop-btn.popping { animation: pop-squish .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pop-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+@keyframes pop-squish {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(.82, .9); }
+  65%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+#glitterCanvas { z-index: 25; }
