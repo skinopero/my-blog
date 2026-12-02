@@ -1,0 +1,23 @@
+{%- comment -%}
+  🌸☀️🍁❄ 계절 장식 자리 — 맨 위 카드 옆에 계절마다 다른 장식이 나온다.
+  - 봄 3~5월 / 여름 6~8월 / 가을 9~11월 / 겨울 12~2월 (방문자 컴퓨터 날짜 기준)
+  - 주소 끝에 ?season=spring|summer|autumn|winter 를 붙이면 그 계절을 미리 볼 수 있다
+  - 새 계절 장식은 _includes/season/ 에 파일을 만들고 아래에 한 줄 추가하면 된다
+{%- endcomment -%}
+<div class="season" id="season" aria-hidden="true">
+  <div class="season-item" data-season="spring" hidden>{% include season/spring.html %}</div>
+  <div class="season-item" data-season="summer" hidden>{% include season/summer.html %}</div>
+  <div class="season-item" data-season="autumn" hidden>{% include season/autumn.html %}</div>
+  <div class="season-item" data-season="winter" hidden>{% include season/winter.html %}</div>
+</div>
+<script>
+(function () {
+  var pick = (new URLSearchParams(location.search).get('season') || '').toLowerCase();
+  if (!/^(spring|summer|autumn|winter)$/.test(pick)) {
+    var m = new Date().getMonth() + 1;
+    pick = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
+  }
+  var el = document.querySelector('#season [data-season="' + pick + '"]');
+  if (el) el.hidden = false;
+})();
+</script>

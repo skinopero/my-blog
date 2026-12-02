@@ -1,0 +1,93 @@
+{%- comment -%} 🌸 봄: 벚꽃나무 + 꽃왕관 곰인형 + 휘날리는 벚꽃잎 {%- endcomment -%}
+<div class="season-art s-spring">
+  <svg viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg">
+    <!-- 잔디 바닥 -->
+    <ellipse cx="120" cy="252" rx="112" ry="14" fill="#DDF5D9" stroke="#B9E6B3" stroke-width="3"/>
+    <g fill="#FFFFFF" stroke="#FF9EC4" stroke-width="1.2">
+      <circle cx="30" cy="250" r="3"/><circle cx="58" cy="256" r="2.5"/><circle cx="150" cy="257" r="2.5"/>
+    </g>
+
+    <!-- 줄기 + 가지 -->
+    <g stroke="#5A3324" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M86 246 Q92 200 84 168 Q80 150 66 136 L74 130 Q88 142 94 156 Q100 140 116 128 L122 134 Q106 150 104 172 Q100 204 110 246 Z" fill="#A0664A"/>
+    </g>
+
+    <!-- 꽃 구름(바깥선 먼저, 그 위에 채움 → 한 덩어리 외곽선) -->
+    <g fill="none" stroke="#5A3324" stroke-width="7">
+      <circle cx="96" cy="88" r="40"/><circle cx="56" cy="108" r="30"/><circle cx="138" cy="104" r="32"/>
+      <circle cx="72" cy="66" r="26"/><circle cx="124" cy="62" r="28"/><circle cx="100" cy="124" r="26"/>
+    </g>
+    <g>
+      <circle cx="96" cy="88" r="40" fill="#FFC9DC"/><circle cx="56" cy="108" r="30" fill="#FFB3D1"/>
+      <circle cx="138" cy="104" r="32" fill="#FFB3D1"/><circle cx="72" cy="66" r="26" fill="#FFD6E5"/>
+      <circle cx="124" cy="62" r="28" fill="#FFD6E5"/><circle cx="100" cy="124" r="26" fill="#FFC0D7"/>
+      <ellipse cx="80" cy="58" rx="12" ry="6" fill="#fff" opacity=".7" transform="rotate(-25 80 58)"/>
+    </g>
+    <!-- 작은 벚꽃 송이 -->
+    <g class="blooms">
+      <g transform="translate(60 92)"><use href="#sp-flower"/></g>
+      <g transform="translate(110 76)"><use href="#sp-flower"/></g>
+      <g transform="translate(140 112)"><use href="#sp-flower"/></g>
+      <g transform="translate(84 120)"><use href="#sp-flower"/></g>
+      <g transform="translate(126 48)"><use href="#sp-flower"/></g>
+      <g transform="translate(72 52)"><use href="#sp-flower"/></g>
+    </g>
+    <defs>
+      <g id="sp-flower">
+        <g fill="#FFFFFF" stroke="#FF8FBE" stroke-width="1.2">
+          <ellipse cx="0" cy="-5" rx="3.4" ry="4.6"/>
+          <ellipse cx="0" cy="-5" rx="3.4" ry="4.6" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-5" rx="3.4" ry="4.6" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-5" rx="3.4" ry="4.6" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-5" rx="3.4" ry="4.6" transform="rotate(288)"/>
+        </g>
+        <circle r="2.2" fill="#FFD23F"/>
+      </g>
+    </defs>
+
+    <!-- 곰인형 (꽃왕관) -->
+    <g transform="translate(-4 0)">
+      <g class="bear" stroke="#5A3324" stroke-width="3" stroke-linejoin="round">
+        <ellipse cx="190" cy="230" rx="30" ry="24" fill="#C98C62"/>
+        <ellipse cx="190" cy="234" rx="17" ry="14" fill="#F3D3B5" stroke="none"/>
+        <ellipse cx="170" cy="248" rx="11" ry="8" fill="#C98C62"/>
+        <ellipse cx="210" cy="248" rx="11" ry="8" fill="#C98C62"/>
+        <ellipse cx="170" cy="248" rx="5" ry="4" fill="#FFB3D1" stroke="none"/>
+        <ellipse cx="210" cy="248" rx="5" ry="4" fill="#FFB3D1" stroke="none"/>
+        <circle cx="168" cy="172" r="11" fill="#C98C62"/>
+        <circle cx="212" cy="172" r="11" fill="#C98C62"/>
+        <circle cx="168" cy="172" r="5" fill="#FFB3D1" stroke="none"/>
+        <circle cx="212" cy="172" r="5" fill="#FFB3D1" stroke="none"/>
+        <circle cx="190" cy="192" r="27" fill="#C98C62"/>
+        <ellipse cx="190" cy="202" rx="12" ry="9" fill="#F3D3B5"/>
+      </g>
+      <g class="bear-face">
+        <circle cx="180" cy="191" r="3.2" fill="#3A1E14"/><circle cx="200" cy="191" r="3.2" fill="#3A1E14"/>
+        <circle cx="181" cy="190" r="1" fill="#fff"/><circle cx="201" cy="190" r="1" fill="#fff"/>
+        <ellipse cx="190" cy="199" rx="3.6" ry="2.6" fill="#3A1E14"/>
+        <path d="M186 204 Q190 208 194 204" fill="none" stroke="#3A1E14" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="174" cy="200" rx="4.5" ry="2.6" fill="#FF8FBE" opacity=".7"/>
+        <ellipse cx="206" cy="200" rx="4.5" ry="2.6" fill="#FF8FBE" opacity=".7"/>
+        <!-- 꽃왕관 -->
+        <path d="M168 170 Q190 160 212 170" fill="none" stroke="#7CC47A" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(172 168) scale(.8)"><use href="#sp-flower"/></g>
+        <g transform="translate(190 163) scale(1)"><use href="#sp-flower"/></g>
+        <g transform="translate(208 168) scale(.8)"><use href="#sp-flower"/></g>
+      </g>
+      <g stroke="#E0307A" stroke-width="1.5">
+        <path d="M190 214 L178 207 L178 221 Z" fill="#FF8FBE"/>
+        <path d="M190 214 L202 207 L202 221 Z" fill="#FF8FBE"/>
+        <circle cx="190" cy="214" r="3.2" fill="#FF5FA2"/>
+      </g>
+    </g>
+  </svg>
+</div>
+<div class="season-fx">
+  {%- for i in (1..16) -%}
+  {%- assign x = i | times: 61 | modulo: 100 -%}
+  {%- assign d = i | times: 7 | modulo: 12 -%}
+  {%- assign t = i | times: 5 | modulo: 6 | plus: 8 -%}
+  {%- assign s = i | times: 3 | modulo: 5 | plus: 6 -%}
+  <i class="fx petal" style="--x:{{ x }}%;--d:-{{ d }}s;--t:{{ t }}s;--s:.{{ s }}"></i>
+  {%- endfor %}
+</div>
