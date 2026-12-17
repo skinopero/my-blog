@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<rect width="760" height="300" fill="#fbfbfb"/>
+<text x="20" y="26" font-size="14" font-weight="700" fill="#2d3748">@EventListener (같은 트랜잭션)</text>
+<rect x="20" y="40" width="720" height="50" rx="10" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/>
+<text x="80" y="70" text-anchor="middle" font-size="13" fill="#2d3748">결제 저장</text>
+<rect x="150" y="48" width="110" height="34" rx="8" fill="#dd6b20"/><text x="205" y="70" text-anchor="middle" font-size="13" fill="#fff">수강 승인</text>
+<rect x="270" y="48" width="110" height="34" rx="8" fill="#dd6b20"/><text x="325" y="70" text-anchor="middle" font-size="13" fill="#fff">알림 ✕ 실패</text>
+<text x="560" y="70" text-anchor="middle" font-size="13" fill="#dd6b20">→ 전부 롤백 (결제도 사라짐)</text>
+<text x="20" y="130" font-size="14" font-weight="700" fill="#2b6cb0">@TransactionalEventListener (AFTER_COMMIT)</text>
+<rect x="20" y="144" width="300" height="50" rx="10" fill="#edf2f7" stroke="#2b6cb0" stroke-width="2"/>
+<text x="90" y="174" text-anchor="middle" font-size="13" fill="#2d3748">결제 저장</text>
+<text x="240" y="174" text-anchor="middle" font-size="13" fill="#2d3748">메서드 끝 → 커밋 ✓</text>
+<path d="M322 169 L350 169" stroke="#2d3748" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<rect x="355" y="144" width="150" height="50" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="430" y="166" text-anchor="middle" font-size="13" fill="#2d3748">수강 승인</text><text x="430" y="183" text-anchor="middle" font-size="11" fill="#2b6cb0">REQUIRES_NEW 새 트랜잭션</text>
+<rect x="515" y="144" width="150" height="50" rx="10" fill="#fff" stroke="#dd6b20" stroke-width="2"/>
+<text x="590" y="166" text-anchor="middle" font-size="13" fill="#2d3748">알림 ✕ 실패</text><text x="590" y="183" text-anchor="middle" font-size="11" fill="#dd6b20">로그만 남고 결제는 유지</text>
+<text x="20" y="240" font-size="13" fill="#2d3748">커밋이 끝난 뒤에는 원래 트랜잭션 자원이 아직 묶여 있어서,</text>
+<text x="20" y="262" font-size="13" fill="#2d3748">REQUIRED로 이어 쓰면 수강 승인이 DB에 반영되지 않아요 → REQUIRES_NEW</text>
+</svg>
