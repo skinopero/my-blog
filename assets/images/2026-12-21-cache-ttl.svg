@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<rect width="760" height="270" fill="#fbfbfb"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#2d3748">TTL 10초 동안은 DB가 바뀌어도 옛날 값이 보여요</text>
+<line x1="40" y1="120" x2="720" y2="120" stroke="#2d3748" stroke-width="2.2" marker-end="url(#a)"/>
+<circle cx="80" cy="120" r="8" fill="#dd6b20"/><text x="80" y="95" text-anchor="middle" font-size="12" fill="#2d3748">0초 조회</text><text x="80" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#dd6b20">미스 → 저장</text>
+<circle cx="250" cy="120" r="8" fill="#2b6cb0"/><text x="250" y="95" text-anchor="middle" font-size="12" fill="#2d3748">3초: DB를 직접 수정</text><text x="250" y="80" text-anchor="middle" font-size="12" fill="#c53030" font-weight="700">캐시는 몰라요</text>
+<circle cx="380" cy="120" r="8" fill="#2f855a"/><text x="380" y="150" text-anchor="middle" font-size="12" fill="#2d3748">조회 → 옛날 가격 (적중)</text>
+<circle cx="560" cy="120" r="8" fill="#c53030"/><text x="560" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#c53030">10초: EXPIRED</text><text x="560" y="80" text-anchor="middle" font-size="12" fill="#2d3748">요청 없어도 자동 삭제</text>
+<circle cx="680" cy="120" r="8" fill="#dd6b20"/><text x="680" y="150" text-anchor="middle" font-size="12" fill="#2d3748">조회 → 새 가격 (미스)</text>
+<rect x="20" y="185" width="350" height="70" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="2"/><text x="195" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">expireAfterWrite (수업에서 사용)</text><text x="195" y="232" text-anchor="middle" font-size="12" fill="#2d3748">저장한 뒤 정해진 시간이 지나면 만료</text>
+<rect x="390" y="185" width="350" height="70" rx="12" fill="#fff" stroke="#dd6b20" stroke-width="2"/><text x="565" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#dd6b20">expireAfterAccess</text><text x="565" y="232" text-anchor="middle" font-size="12" fill="#2d3748">마지막 읽은 뒤 기준 → 계속 읽히면 안 만료돼요</text>
+</svg>

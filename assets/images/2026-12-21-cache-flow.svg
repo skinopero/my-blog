@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<rect width="760" height="340" fill="#fbfbfb"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#2d3748">@Cacheable: 서랍을 먼저 열어 봐요</text>
+<rect x="20" y="70" width="120" height="60" rx="12" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/><text x="80" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#2d3748">GET /courses</text>
+<path d="M142 100 L192 100" stroke="#2d3748" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<rect x="195" y="60" width="150" height="80" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="2"/><text x="270" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">프록시</text><text x="270" y="112" text-anchor="middle" font-size="12" fill="#2d3748">캐시에 있나?</text>
+<path d="M347 85 L430 55" stroke="#2f855a" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<rect x="433" y="25" width="300" height="55" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/><text x="583" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#2f855a">적중(hit): 메서드 실행 안 함</text><text x="583" y="68" text-anchor="middle" font-size="12" fill="#2d3748">바로 반환 · 1ms 미만</text>
+<path d="M347 115 L430 150" stroke="#dd6b20" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<rect x="433" y="125" width="300" height="55" rx="12" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/><text x="583" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#dd6b20">미스(miss): 메서드 실행 → DB 조회</text><text x="583" y="168" text-anchor="middle" font-size="12" fill="#2d3748">약 1000ms, 결과를 캐시에 저장</text>
+<text x="20" y="225" font-size="14" font-weight="700" fill="#2d3748">언제 서랍을 비울까? (수정할 때)</text>
+<rect x="20" y="238" width="350" height="86" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="195" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">@CachePut("course", key=#courseId)</text><text x="195" y="284" text-anchor="middle" font-size="12" fill="#2d3748">메서드는 항상 실행, 결과로 이 강좌 상세를</text><text x="195" y="302" text-anchor="middle" font-size="12" fill="#2d3748">새 값으로 덮어써요 (cause=REPLACED)</text>
+<rect x="390" y="238" width="350" height="86" rx="12" fill="#fff" stroke="#c53030" stroke-width="2"/>
+<text x="565" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#c53030">@CacheEvict("availableCourses", allEntries)</text><text x="565" y="284" text-anchor="middle" font-size="12" fill="#2d3748">목록 캐시는 전부 지워요 (cause=EXPLICIT)</text><text x="565" y="302" text-anchor="middle" font-size="12" fill="#2d3748">다음 조회 때 다시 채워요</text>
+</svg>

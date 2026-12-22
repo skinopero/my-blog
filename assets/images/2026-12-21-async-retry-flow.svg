@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<rect width="760" height="330" fill="#fbfbfb"/>
+<text x="20" y="26" font-size="15" font-weight="700" fill="#2d3748">결제 한 건의 일생</text>
+<rect x="20" y="42" width="170" height="54" rx="10" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/>
+<text x="105" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#2d3748">결제하기 → 202</text><text x="105" y="84" text-anchor="middle" font-size="11" fill="#2d3748">REQUESTED로 저장·커밋</text>
+<path d="M192 69 L222 69" stroke="#2d3748" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<rect x="225" y="42" width="515" height="54" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="240" y="64" font-size="12" font-weight="700" fill="#2b6cb0">async 스레드에서 결제 시스템 호출 (@Async + @Retryable)</text>
+<g font-size="11" fill="#fff"><rect x="240" y="72" width="80" height="18" rx="4" fill="#c53030"/><text x="280" y="85" text-anchor="middle">1차 시간초과</text>
+<rect x="345" y="72" width="80" height="18" rx="4" fill="#c53030"/><text x="385" y="85" text-anchor="middle">2차 시간초과</text>
+<rect x="470" y="72" width="80" height="18" rx="4" fill="#c53030"/><text x="510" y="85" text-anchor="middle">3차 시간초과</text>
+<rect x="615" y="72" width="105" height="18" rx="4" fill="#2f855a"/><text x="667" y="85" text-anchor="middle">4차 성공 → COMPLETED</text></g>
+<text x="333" y="87" text-anchor="middle" font-size="10" fill="#2d3748">0.5s</text><text x="448" y="87" text-anchor="middle" font-size="10" fill="#2d3748">1s</text><text x="582" y="87" text-anchor="middle" font-size="10" fill="#2d3748">2s</text>
+<text x="20" y="132" font-size="14" font-weight="700" fill="#2d3748">재시도 구분</text>
+<rect x="20" y="144" width="350" height="70" rx="10" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+<text x="195" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#2f855a">시간 초과·연결 끊김 = 일시적 장애</text><text x="195" y="190" text-anchor="middle" font-size="12" fill="#2d3748">잠시 뒤 다시 하면 성공할 수 있어요 → 재시도 O</text>
+<rect x="390" y="144" width="350" height="70" rx="10" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+<text x="565" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#c53030">결제 거절(한도 초과) = 업무상 거절</text><text x="565" y="190" text-anchor="middle" font-size="12" fill="#2d3748">몇 번을 해도 같아요 → 재시도 X (요청 1번만)</text>
+<text x="20" y="250" font-size="14" font-weight="700" fill="#2d3748">재시도를 다 써도 응답이 없으면?</text>
+<rect x="20" y="262" width="720" height="52" rx="10" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/>
+<text x="380" y="285" text-anchor="middle" font-size="12" fill="#2d3748">FAILED로 단정하지 않고 REQUESTED로 둬요 (응답이 없었을 뿐, 결제 시스템은 승인했을 수도 있어요)</text>
+<text x="380" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#dd6b20">@Scheduled가 15초 넘게 REQUESTED인 결제를 결제 시스템에 "조회"해서 마무리해요</text>
+</svg>

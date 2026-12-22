@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<rect width="760" height="340" fill="#fbfbfb"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#2d3748">무엇을, 어디서 셀 것인가</text>
+<rect x="20" y="45" width="100" height="62" rx="10" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/><text x="70" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2d3748">API 요청</text><text x="70" y="92" text-anchor="middle" font-size="11" fill="#2d3748">POST /payments</text>
+<path d="M122 76 L152 76" stroke="#2d3748" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="155" y="45" width="130" height="62" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/><text x="220" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">Interceptor</text><text x="220" y="90" text-anchor="middle" font-size="11" fill="#2d3748">lms.api</text>
+<path d="M287 76 L317 76" stroke="#2d3748" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="320" y="45" width="130" height="62" rx="10" fill="#fff" stroke="#2f855a" stroke-width="2"/><text x="385" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#2f855a">AOP *Service</text><text x="385" y="90" text-anchor="middle" font-size="11" fill="#2d3748">lms.command</text>
+<path d="M452 76 L482 76" stroke="#2d3748" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="485" y="45" width="130" height="62" rx="10" fill="#fff" stroke="#dd6b20" stroke-width="2"/><text x="550" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#dd6b20">@ExternalSystem</text><text x="550" y="90" text-anchor="middle" font-size="11" fill="#2d3748">lms.external</text>
+<path d="M617 76 L647 76" stroke="#2d3748" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="650" y="45" width="90" height="62" rx="10" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/><text x="695" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2d3748">결제 시스템</text><text x="695" y="92" text-anchor="middle" font-size="11" fill="#2d3748">3초</text>
+<text x="20" y="150" font-size="14" font-weight="700" fill="#2d3748">세는 곳 → 메트릭 → 알 수 있는 것</text>
+<g font-size="12" fill="#2d3748">
+<rect x="20" y="162" width="720" height="32" rx="6" fill="#ebf8ff"/><text x="30" y="183" font-weight="700" fill="#2b6cb0">Interceptor (모든 API)</text><text x="250" y="183">lms.api{domain, api, status}</text><text x="500" y="183">도메인별 요청 수·시간</text>
+<rect x="20" y="198" width="720" height="32" rx="6" fill="#f0fff4"/><text x="30" y="219" font-weight="700" fill="#2f855a">AOP (*Service 메서드)</text><text x="250" y="219">lms.command{domain, command, exception}</text><text x="500" y="219">보드의 Command 시간</text>
+<rect x="20" y="234" width="720" height="32" rx="6" fill="#fffaf0"/><text x="30" y="255" font-weight="700" fill="#dd6b20">AOP (@ExternalSystem)</text><text x="250" y="255">lms.external{system, exception}</text><text x="500" y="255">외부 시스템 호출 시간</text>
+<rect x="20" y="270" width="720" height="32" rx="6" fill="#fff5f5"/><text x="30" y="291" font-weight="700" fill="#c53030">RestControllerAdvice</text><text x="250" y="291">lms.api.errors{domain, status, exception}</text><text x="500" y="291">오류 수 → 오류율</text>
+</g>
+<text x="380" y="326" text-anchor="middle" font-size="12" fill="#2d3748">+ 도메인 코드가 직접: lms.payment.results{result} (결제 완료됨 / 실패됨)</text>
+</svg>

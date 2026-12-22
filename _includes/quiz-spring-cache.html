@@ -1,0 +1,135 @@
+<div id="spcache-quiz">
+<div class="qz-q" data-idx="1">
+<div class="qz-head"><span class="qz-num">1</span><span class="qz-text"><code>@Cacheable("availableCourses")</code>가 붙은 메서드를 두 번째 호출했을 때 캐시가 적중하면?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">메서드가 다시 실행되고 결과가 덮어써진다</button>
+<button class="qz-opt" data-correct="true">메서드를 실행하지 않고 캐시의 값을 바로 돌려준다</button>
+<button class="qz-opt">예외가 난다</button>
+<button class="qz-opt">항상 DB를 조회한다</button>
+</div>
+<div class="qz-explain">캐시에 값이 있으면 프록시가 메서드를 실행하지 않는다. 그래서 <code>[DB 조회]</code> 로그와 SQL이 찍히지 않는다.</div>
+</div>
+<div class="qz-q" data-idx="2">
+<div class="qz-head"><span class="qz-num">2</span><span class="qz-text">응답 시간을 서비스 메서드 안이 아니라 컨트롤러에서 재는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">컨트롤러가 더 빠르다</button>
+<button class="qz-opt" data-correct="true">캐시 적중이면 서비스 메서드가 실행되지 않아 안에서 재면 아무것도 찍히지 않기 때문이다</button>
+<button class="qz-opt">서비스에서는 시간을 잴 수 없다</button>
+<button class="qz-opt">로그 레벨 때문이다</button>
+</div>
+<div class="qz-explain">프록시 바깥에서 서비스 호출 전체의 시간을 재야 적중일 때도 측정된다.</div>
+</div>
+<div class="qz-q" data-idx="3">
+<div class="qz-head"><span class="qz-num">3</span><span class="qz-text">캐시에 엔티티가 아니라 DTO(record)를 저장하는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">DTO가 더 작아서</button>
+<button class="qz-opt" data-correct="true">엔티티는 값이 바뀔 수 있어서 꺼낸 객체를 수정하면 캐시 안의 값까지 바뀌고, record는 불변이라 안전하기 때문이다</button>
+<button class="qz-opt">엔티티는 직렬화가 안 되어서</button>
+<button class="qz-opt">스프링이 엔티티 캐시를 막아서</button>
+</div>
+<div class="qz-explain">불변 객체는 여러 요청이 함께 꺼내 써도 안전하다.</div>
+</div>
+<div class="qz-q" data-idx="4">
+<div class="qz-head"><span class="qz-num">4</span><span class="qz-text">강좌 가격을 수정할 때 <code>@Caching</code>으로 하는 일은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt" data-correct="true">상세는 <code>@CachePut</code>으로 덮어쓰고 목록은 <code>@CacheEvict(allEntries = true)</code>로 지운다</button>
+<button class="qz-opt">두 캐시를 모두 그대로 둔다</button>
+<button class="qz-opt">두 캐시를 모두 TTL까지 기다린다</button>
+<button class="qz-opt">상세를 지우고 목록을 덮어쓴다</button>
+</div>
+<div class="qz-explain">CachePut은 메서드를 항상 실행하고 결과로 덮어쓰고(REPLACED), CacheEvict는 지운다(EXPLICIT).</div>
+</div>
+<div class="qz-q" data-idx="5">
+<div class="qz-head"><span class="qz-num">5</span><span class="qz-text"><code>@CachePut</code>과 <code>@Cacheable</code>의 가장 큰 차이는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">CachePut은 캐시를 읽기만 한다</button>
+<button class="qz-opt" data-correct="true">CachePut은 메서드를 항상 실행하고 결과를 캐시에 쓴다, Cacheable은 캐시에 있으면 실행하지 않는다</button>
+<button class="qz-opt">둘은 같다</button>
+<button class="qz-opt">CachePut은 TTL을 끈다</button>
+</div>
+<div class="qz-explain">수정 API에서는 갱신된 값을 바로 캐시에 반영하려고 CachePut을 쓴다.</div>
+</div>
+<div class="qz-q" data-idx="6">
+<div class="qz-head"><span class="qz-num">6</span><span class="qz-text">MySQL에서 직접 가격을 바꿨는데 목록을 조회하니 옛날 가격이 나왔다. 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">버그다</button>
+<button class="qz-opt" data-correct="true">캐시는 DB의 직접 변경을 모르고, TTL이 지나기 전까지 옛날 값을 돌려주기 때문이다</button>
+<button class="qz-opt">서버가 재시작되어서</button>
+<button class="qz-opt">CacheEvict가 실행되어서</button>
+</div>
+<div class="qz-explain">TTL이 옛날 값의 최대 수명이 된다. 10초 뒤 <code>EXPIRED</code> 이후 조회하면 새 값이 나온다.</div>
+</div>
+<div class="qz-q" data-idx="7">
+<div class="qz-head"><span class="qz-num">7</span><span class="qz-text"><code>expireAfterWrite</code>와 <code>expireAfterAccess</code>의 차이는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">같은 설정이다</button>
+<button class="qz-opt" data-correct="true">전자는 저장한 뒤 시간 기준, 후자는 마지막으로 읽은 뒤 시간 기준이라 계속 읽히면 만료되지 않아 옛날 값이 오래 남을 수 있다</button>
+<button class="qz-opt">전자는 읽을 때만 만료된다</button>
+<button class="qz-opt">후자는 저장하지 않는다</button>
+</div>
+<div class="qz-explain">수업에서는 저장 후 10초 만료인 <code>expireAfterWrite</code>를 썼다.</div>
+</div>
+<div class="qz-q" data-idx="8">
+<div class="qz-head"><span class="qz-num">8</span><span class="qz-text">캐시 저장소(CacheManager)를 스프링 부트가 고르는 방식으로 맞는 것은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">항상 Redis를 쓴다</button>
+<button class="qz-opt" data-correct="true">Caffeine이 클래스패스에 있으면 CaffeineCacheManager, 없으면 만료 기능이 없는 ConcurrentMapCacheManager</button>
+<button class="qz-opt">항상 ConcurrentMapCacheManager</button>
+<button class="qz-opt">설정 파일에 반드시 직접 지정해야 한다</button>
+</div>
+<div class="qz-explain">Caffeine은 최대 개수와 만료를 지원한다. 기본 HashMap형 저장소는 만료가 없다.</div>
+</div>
+<button class="qz-reset" id="spcache-reset-btn">다시 풀기</button>
+</div>
+<style>
+#spcache-quiz{margin:1.5rem 0;font-family:inherit}
+#spcache-quiz .qz-q{border:2px solid #2B180A;border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1.1rem;background:#fff}
+#spcache-quiz .qz-head{display:flex;align-items:center;gap:.6rem;font-weight:800;margin-bottom:.9rem;font-size:1.02rem}
+#spcache-quiz .qz-num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #2B180A;font-size:.85rem;flex:none}
+#spcache-quiz .qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#spcache-quiz .qz-opt{text-align:left;padding:.65rem .9rem;border:2px solid #ccc;border-radius:8px;background:#fafafa;cursor:pointer;font-size:.9rem;font-family:inherit;color:#2B180A;transition:transform .1s}
+#spcache-quiz .qz-opt:hover{border-color:#FF2E88}
+#spcache-quiz .qz-q.answered .qz-opt{cursor:default;pointer-events:none}
+#spcache-quiz .qz-opt.qz-correct{background:#dff5e6;border-color:#188A5E;font-weight:800}
+#spcache-quiz .qz-opt.qz-wrong{background:#fde2e2;border-color:#E0554E}
+#spcache-quiz .qz-explain{display:none;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed #E2C89F;font-size:.9rem;line-height:1.7;color:#5C4025}
+#spcache-quiz .qz-q.answered .qz-explain{display:block}
+#spcache-quiz .qz-reset{display:block;margin:.5rem auto 0;padding:.6rem 1.4rem;border:2px solid #2B180A;border-radius:999px;background:#FFDD7A;font-weight:800;cursor:pointer;font-family:inherit}
+@media (max-width:520px){#spcache-quiz .qz-opts{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var quiz = document.getElementById('spcache-quiz');
+  if (!quiz) return;
+  var questions = quiz.querySelectorAll('.qz-q');
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.qz-opt');
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        var isCorrect = btn.getAttribute('data-correct') === 'true';
+        if (isCorrect) {
+          btn.classList.add('qz-correct');
+        } else {
+          btn.classList.add('qz-wrong');
+          var correctBtn = q.querySelector('[data-correct="true"]');
+          if (correctBtn) correctBtn.classList.add('qz-correct');
+        }
+      });
+    });
+  });
+  var resetBtn = document.getElementById('spcache-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      questions.forEach(function(q){
+        q.classList.remove('answered');
+        q.querySelectorAll('.qz-opt').forEach(function(btn){
+          btn.classList.remove('qz-correct', 'qz-wrong');
+        });
+      });
+      quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>

@@ -1,0 +1,135 @@
+<div id="spobs-quiz">
+<div class="qz-q" data-idx="1">
+<div class="qz-head"><span class="qz-num">1</span><span class="qz-text">Actuator를 API 포트(8080)가 아니라 관리 포트(8081)에 따로 여는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">속도가 빨라져서</button>
+<button class="qz-opt" data-correct="true">API 포트는 수강생(인터넷)에게, 관리 포트는 운영자와 모니터링 도구(사내망)에게만 열기 위해서</button>
+<button class="qz-opt">포트가 부족해서</button>
+<button class="qz-opt">8080에서는 동작하지 않아서</button>
+</div>
+<div class="qz-explain">그래서 API 포트로 <code>/actuator/health</code>를 부르면 404다.</div>
+</div>
+<div class="qz-q" data-idx="2">
+<div class="qz-head"><span class="qz-num">2</span><span class="qz-text"><code>management.endpoints.web.exposure.include: health, metrics, loggers</code>의 의미는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt" data-correct="true">이 셋만 웹으로 노출하고 <code>heapdump</code>, <code>shutdown</code> 같은 위험한 것은 열지 않는다</button>
+<button class="qz-opt">이 셋을 비활성화한다</button>
+<button class="qz-opt">모든 엔드포인트를 연다</button>
+<button class="qz-opt">health만 숨긴다</button>
+</div>
+<div class="qz-explain">웹으로는 기본으로 health만 열려 있다. 보여 줄 것만 연다.</div>
+</div>
+<div class="qz-q" data-idx="3">
+<div class="qz-head"><span class="qz-num">3</span><span class="qz-text">구성 요소 중 하나(결제 시스템 HealthIndicator)가 DOWN이면 <code>/actuator/health</code>는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">전체 UP, 해당 항목만 DOWN</button>
+<button class="qz-opt" data-correct="true">전체가 DOWN이고 503을 반환한다</button>
+<button class="qz-opt">404를 반환한다</button>
+<button class="qz-opt">항상 200이다</button>
+</div>
+<div class="qz-explain">하나라도 DOWN이면 전체가 DOWN이다. 모니터링 도구는 이 503을 보고 알림을 보낸다.</div>
+</div>
+<div class="qz-q" data-idx="4">
+<div class="qz-head"><span class="qz-num">4</span><span class="qz-text">커스텀 <code>PaymentGatewayHealthIndicator</code> 빈의 health 항목 이름은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">paymentGatewayHealthIndicator</button>
+<button class="qz-opt" data-correct="true">paymentGateway(빈 이름에서 HealthIndicator를 뗀 것)</button>
+<button class="qz-opt">health</button>
+<button class="qz-opt">payment</button>
+</div>
+<div class="qz-explain">빈 이름 <code>paymentGatewayHealthIndicator</code>에서 접미사를 뗀 이름이 항목 이름이 된다.</div>
+</div>
+<div class="qz-q" data-idx="5">
+<div class="qz-head"><span class="qz-num">5</span><span class="qz-text"><code>POST /actuator/loggers/com.wanted.lms.payment</code> 에 <code>{"configuredLevel": "DEBUG"}</code>를 보내면?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">서버가 재시작된다</button>
+<button class="qz-opt" data-correct="true">서버를 재시작하지 않고 그 패키지의 로그 레벨만 DEBUG로 바뀐다</button>
+<button class="qz-opt">모든 로그가 꺼진다</button>
+<button class="qz-opt">404가 반환된다</button>
+</div>
+<div class="qz-explain">원인 조사가 끝나면 <code>null</code>로 되돌려야 한다. DEBUG 로그는 양이 많다.</div>
+</div>
+<div class="qz-q" data-idx="6">
+<div class="qz-head"><span class="qz-num">6</span><span class="qz-text">기본 메트릭 <code>http.server.requests</code> 대신 Interceptor로 <code>lms.api</code>를 따로 만든 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">기본 메트릭이 없어서</button>
+<button class="qz-opt" data-correct="true">기본 메트릭에는 도메인 태그가 없어서 컨트롤러 패키지(course, enrollment, payment)를 domain 태그로 붙이려고</button>
+<button class="qz-opt">기본 메트릭이 느려서</button>
+<button class="qz-opt">Interceptor가 더 빨라서</button>
+</div>
+<div class="qz-explain">우리 비즈니스에 의미 있는 숫자는 직접 등록할 수 있다.</div>
+</div>
+<div class="qz-q" data-idx="7">
+<div class="qz-head"><span class="qz-num">7</span><span class="qz-text"><code>lms.api</code>의 <code>api</code> 태그에 <code>/payments/1</code>이 아니라 <code>/payments/{paymentId}</code> 패턴을 쓰는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">보기 좋아서</button>
+<button class="qz-opt" data-correct="true">결제 ID마다 시계열이 무한히 생기는 것(태그 카디널리티 폭발)을 막기 위해서</button>
+<button class="qz-opt">URL 길이 제한 때문</button>
+<button class="qz-opt">패턴이 더 빨라서</button>
+</div>
+<div class="qz-explain">태그 값의 종류가 폭발하면 메트릭 저장소가 부담을 받는다.</div>
+</div>
+<div class="qz-q" data-idx="8">
+<div class="qz-head"><span class="qz-num">8</span><span class="qz-text">정원이 가득 찬 수강 신청을 500이 아니라 409로 응답하고 오류를 따로 세는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">409가 더 짧아서</button>
+<button class="qz-opt" data-correct="true">정상적인 거절을 500으로 세면 서버 오류율에 섞여 진짜 장애를 가리기 때문이다</button>
+<button class="qz-opt">500은 사용할 수 없어서</button>
+<button class="qz-opt">Actuator가 409만 지원해서</button>
+</div>
+<div class="qz-explain">서버 오류율 = 5xx 오류 수 ÷ 전체 요청 수다. 거절은 409, 진짜 장애만 500이어야 한다.</div>
+</div>
+<button class="qz-reset" id="spobs-reset-btn">다시 풀기</button>
+</div>
+<style>
+#spobs-quiz{margin:1.5rem 0;font-family:inherit}
+#spobs-quiz .qz-q{border:2px solid #2B180A;border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1.1rem;background:#fff}
+#spobs-quiz .qz-head{display:flex;align-items:center;gap:.6rem;font-weight:800;margin-bottom:.9rem;font-size:1.02rem}
+#spobs-quiz .qz-num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #2B180A;font-size:.85rem;flex:none}
+#spobs-quiz .qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#spobs-quiz .qz-opt{text-align:left;padding:.65rem .9rem;border:2px solid #ccc;border-radius:8px;background:#fafafa;cursor:pointer;font-size:.9rem;font-family:inherit;color:#2B180A;transition:transform .1s}
+#spobs-quiz .qz-opt:hover{border-color:#FF2E88}
+#spobs-quiz .qz-q.answered .qz-opt{cursor:default;pointer-events:none}
+#spobs-quiz .qz-opt.qz-correct{background:#dff5e6;border-color:#188A5E;font-weight:800}
+#spobs-quiz .qz-opt.qz-wrong{background:#fde2e2;border-color:#E0554E}
+#spobs-quiz .qz-explain{display:none;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed #E2C89F;font-size:.9rem;line-height:1.7;color:#5C4025}
+#spobs-quiz .qz-q.answered .qz-explain{display:block}
+#spobs-quiz .qz-reset{display:block;margin:.5rem auto 0;padding:.6rem 1.4rem;border:2px solid #2B180A;border-radius:999px;background:#FFDD7A;font-weight:800;cursor:pointer;font-family:inherit}
+@media (max-width:520px){#spobs-quiz .qz-opts{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var quiz = document.getElementById('spobs-quiz');
+  if (!quiz) return;
+  var questions = quiz.querySelectorAll('.qz-q');
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.qz-opt');
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        var isCorrect = btn.getAttribute('data-correct') === 'true';
+        if (isCorrect) {
+          btn.classList.add('qz-correct');
+        } else {
+          btn.classList.add('qz-wrong');
+          var correctBtn = q.querySelector('[data-correct="true"]');
+          if (correctBtn) correctBtn.classList.add('qz-correct');
+        }
+      });
+    });
+  });
+  var resetBtn = document.getElementById('spobs-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      questions.forEach(function(q){
+        q.classList.remove('answered');
+        q.querySelectorAll('.qz-opt').forEach(function(btn){
+          btn.classList.remove('qz-correct', 'qz-wrong');
+        });
+      });
+      quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>

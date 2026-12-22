@@ -1,0 +1,135 @@
+<div id="spasync-quiz">
+<div class="qz-q" data-idx="1">
+<div class="qz-head"><span class="qz-num">1</span><span class="qz-text"><code>@Async</code>를 붙인 메서드를 호출하면 호출한 요청 스레드는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">메서드가 끝날 때까지 기다린다</button>
+<button class="qz-opt" data-correct="true">스레드 풀에 맡기고 기다리지 않고 바로 돌아간다</button>
+<button class="qz-opt">새 서버를 띄운다</button>
+<button class="qz-opt">예외를 반드시 받는다</button>
+</div>
+<div class="qz-explain">프록시가 호출을 가로채 스레드 풀에 맡긴다. 켜려면 <code>@EnableAsync</code>가 필요하다.</div>
+</div>
+<div class="qz-q" data-idx="2">
+<div class="qz-head"><span class="qz-num">2</span><span class="qz-text">같은 클래스 안에서 <code>this.sendAsync()</code>로 부르면 어떻게 되는가?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">정상적으로 비동기 실행된다</button>
+<button class="qz-opt">컴파일 에러가 난다</button>
+<button class="qz-opt" data-correct="true">프록시를 거치지 않아 <code>@Async</code>가 동작하지 않고 요청 스레드에서 실행된다</button>
+<button class="qz-opt">스레드 풀이 두 배가 된다</button>
+</div>
+<div class="qz-explain">self-invocation 문제다. <code>@Transactional</code>과 같은 이유로 프록시를 건너뛴다.</div>
+</div>
+<div class="qz-q" data-idx="3">
+<div class="qz-head"><span class="qz-num">3</span><span class="qz-text"><code>void</code> 비동기 메서드에서 예외가 나면?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">호출한 쪽에서 try-catch로 잡을 수 있다</button>
+<button class="qz-opt" data-correct="true">요청은 성공하고 예외는 콘솔 로그에만 남는다</button>
+<button class="qz-opt">서버가 종료된다</button>
+<button class="qz-opt">자동으로 재시도한다</button>
+</div>
+<div class="qz-explain">void 메서드의 예외는 호출한 쪽에 전달되지 않고 스프링이 로그로만 남긴다.</div>
+</div>
+<div class="qz-q" data-idx="4">
+<div class="qz-head"><span class="qz-num">4</span><span class="qz-text">이메일과 문자를 각각 2초 걸리는 <code>CompletableFuture</code>로 동시에 보내고 <code>join()</code>으로 합치면 걸리는 시간은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">약 4초</button>
+<button class="qz-opt" data-correct="true">약 2초</button>
+<button class="qz-opt">약 0.5초</button>
+<button class="qz-opt">무한대</button>
+</div>
+<div class="qz-explain">둘을 동시에 실행하므로 2초 + 2초가 아니라 가장 오래 걸리는 2초다.</div>
+</div>
+<div class="qz-q" data-idx="5">
+<div class="qz-head"><span class="qz-num">5</span><span class="qz-text">스레드 풀이 core 2, queue 10, max 4일 때 20건을 한꺼번에 맡기면?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">20건 모두 접수된다</button>
+<button class="qz-opt" data-correct="true">실행 2 + 큐 10 + 추가 스레드 2 = 14건 접수, 6건 거절</button>
+<button class="qz-opt">2건만 접수된다</button>
+<button class="qz-opt">10건 접수, 10건 거절</button>
+</div>
+<div class="qz-explain">core 스레드 → 큐 → max까지 스레드 확장 → 거절(<code>TaskRejectedException</code>) 순서다.</div>
+</div>
+<div class="qz-q" data-idx="6">
+<div class="qz-head"><span class="qz-num">6</span><span class="qz-text">결제 시스템(3초)을 부르는 API에서 <code>202 Accepted</code>로 응답하는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">결제가 이미 완료되었기 때문이다</button>
+<button class="qz-opt" data-correct="true">요청은 접수했지만 처리는 아직 끝나지 않았기 때문이다(결과는 조회로 확인)</button>
+<button class="qz-opt">서버 오류이기 때문이다</button>
+<button class="qz-opt">캐시가 적중했기 때문이다</button>
+</div>
+<div class="qz-explain">결제 시작됨(REQUESTED)까지만 저장하고 바로 응답하며, 결과는 <code>GET /payments/{id}</code>로 확인(polling)한다.</div>
+</div>
+<div class="qz-q" data-idx="7">
+<div class="qz-head"><span class="qz-num">7</span><span class="qz-text"><code>@Retryable(includes = GatewayTimeoutException.class, maxRetries = 3)</code>에서 결제 시스템이 계속 실패하면 총 호출 횟수는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">3번</button>
+<button class="qz-opt" data-correct="true">4번(첫 호출 + 재시도 3번)</button>
+<button class="qz-opt">1번</button>
+<button class="qz-opt">무한</button>
+</div>
+<div class="qz-explain">첫 호출은 재시도 횟수에 세지 않는다.</div>
+</div>
+<div class="qz-q" data-idx="8">
+<div class="qz-head"><span class="qz-num">8</span><span class="qz-text">재시도 간격을 0.5초 → 1초 → 2초로 늘리는 이유, 그리고 재시도해도 이중 결제가 안 되게 하는 열쇠는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">속도를 높이려고 / 캐시</button>
+<button class="qz-opt" data-correct="true">장애 난 시스템을 더 힘들게 하지 않으려고(지수 백오프) / 멱등 키(paymentId)와 멱등한 처리</button>
+<button class="qz-opt">서버 시간을 맞추려고 / 트랜잭션 전파</button>
+<button class="qz-opt">재시도 횟수를 줄이려고 / @Scheduled</button>
+</div>
+<div class="qz-explain">같은 요청을 여러 번 보내도 결과가 한 번과 같아야 한다(멱등성). 응답 시간 초과는 실패가 아니라 "결과를 모름"이다.</div>
+</div>
+<button class="qz-reset" id="spasync-reset-btn">다시 풀기</button>
+</div>
+<style>
+#spasync-quiz{margin:1.5rem 0;font-family:inherit}
+#spasync-quiz .qz-q{border:2px solid #2B180A;border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1.1rem;background:#fff}
+#spasync-quiz .qz-head{display:flex;align-items:center;gap:.6rem;font-weight:800;margin-bottom:.9rem;font-size:1.02rem}
+#spasync-quiz .qz-num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #2B180A;font-size:.85rem;flex:none}
+#spasync-quiz .qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#spasync-quiz .qz-opt{text-align:left;padding:.65rem .9rem;border:2px solid #ccc;border-radius:8px;background:#fafafa;cursor:pointer;font-size:.9rem;font-family:inherit;color:#2B180A;transition:transform .1s}
+#spasync-quiz .qz-opt:hover{border-color:#FF2E88}
+#spasync-quiz .qz-q.answered .qz-opt{cursor:default;pointer-events:none}
+#spasync-quiz .qz-opt.qz-correct{background:#dff5e6;border-color:#188A5E;font-weight:800}
+#spasync-quiz .qz-opt.qz-wrong{background:#fde2e2;border-color:#E0554E}
+#spasync-quiz .qz-explain{display:none;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed #E2C89F;font-size:.9rem;line-height:1.7;color:#5C4025}
+#spasync-quiz .qz-q.answered .qz-explain{display:block}
+#spasync-quiz .qz-reset{display:block;margin:.5rem auto 0;padding:.6rem 1.4rem;border:2px solid #2B180A;border-radius:999px;background:#FFDD7A;font-weight:800;cursor:pointer;font-family:inherit}
+@media (max-width:520px){#spasync-quiz .qz-opts{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var quiz = document.getElementById('spasync-quiz');
+  if (!quiz) return;
+  var questions = quiz.querySelectorAll('.qz-q');
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.qz-opt');
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        var isCorrect = btn.getAttribute('data-correct') === 'true';
+        if (isCorrect) {
+          btn.classList.add('qz-correct');
+        } else {
+          btn.classList.add('qz-wrong');
+          var correctBtn = q.querySelector('[data-correct="true"]');
+          if (correctBtn) correctBtn.classList.add('qz-correct');
+        }
+      });
+    });
+  });
+  var resetBtn = document.getElementById('spasync-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      questions.forEach(function(q){
+        q.classList.remove('answered');
+        q.querySelectorAll('.qz-opt').forEach(function(btn){
+          btn.classList.remove('qz-correct', 'qz-wrong');
+        });
+      });
+      quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>

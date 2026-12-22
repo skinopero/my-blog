@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<rect width="760" height="330" fill="#fbfbfb"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#2d3748">서버 밖에서 서버 안을 보는 창, Actuator</text>
+<rect x="20" y="55" width="330" height="170" rx="14" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/>
+<text x="185" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#2d3748">LMS 서버 (한 프로세스)</text>
+<rect x="40" y="95" width="130" height="55" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/><text x="105" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">API :8080</text><text x="105" y="137" text-anchor="middle" font-size="11" fill="#2d3748">수강생(인터넷)</text>
+<rect x="190" y="95" width="140" height="55" rx="10" fill="#fff" stroke="#dd6b20" stroke-width="2"/><text x="260" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#dd6b20">관리 :8081</text><text x="260" y="137" text-anchor="middle" font-size="11" fill="#2d3748">운영자·모니터링(사내망)</text>
+<text x="185" y="180" text-anchor="middle" font-size="12" fill="#2d3748">/actuator/health · metrics · loggers</text><text x="185" y="202" text-anchor="middle" font-size="12" fill="#c53030">API 포트로 /actuator 부르면 404</text>
+<path d="M352 140 L402 140" stroke="#2d3748" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<rect x="405" y="55" width="335" height="50" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/><text x="572" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#2f855a">health: 건강한가?</text><text x="572" y="96" text-anchor="middle" font-size="12" fill="#2d3748">하나라도 DOWN이면 전체 503 DOWN</text>
+<rect x="405" y="115" width="335" height="50" rx="12" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/><text x="572" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">metrics: 서버 안의 숫자</text><text x="572" y="156" text-anchor="middle" font-size="12" fill="#2d3748">메모리·CPU·스레드·요청 수 (코드 0줄)</text>
+<rect x="405" y="175" width="335" height="50" rx="12" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/><text x="572" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#dd6b20">loggers: 재시작 없이 로그 레벨 변경</text><text x="572" y="216" text-anchor="middle" font-size="12" fill="#2d3748">조사 끝나면 반드시 원래대로</text>
+<rect x="20" y="245" width="720" height="68" rx="12" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+<text x="380" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#c53030">열 것만 연다</text>
+<text x="380" y="292" text-anchor="middle" font-size="12" fill="#2d3748">exposure.include: health, metrics, loggers · heapdump, shutdown 같은 위험한 것은 열지 않아요 · show-details는 사내망 포트에서만 always</text>
+</svg>
