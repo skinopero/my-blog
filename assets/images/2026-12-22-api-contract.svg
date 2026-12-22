@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-label="명세서를 가운데 두고 프론트엔드와 백엔드가 각자 개발하는 그림" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<rect width="760" height="220" fill="#fbfbfb"/>
+<rect x="20" y="70" width="190" height="80" rx="14" fill="#edf2f7" stroke="#2b6cb0" stroke-width="2"/>
+<text x="115" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#2d3748">프론트엔드</text>
+<text x="115" y="130" text-anchor="middle" font-size="14" fill="#2d3748">웹 · 앱 무엇이든</text>
+<rect x="280" y="40" width="200" height="140" rx="14" fill="#fff" stroke="#dd6b20" stroke-width="3"/>
+<text x="380" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#dd6b20">API 명세서 (계약)</text>
+<text x="380" y="110" text-anchor="middle" font-size="14" fill="#2d3748">이렇게 부르면</text>
+<text x="380" y="132" text-anchor="middle" font-size="14" fill="#2d3748">이렇게 돌려줄게</text>
+<text x="380" y="160" text-anchor="middle" font-size="13" fill="#2d3748">Notion → Swagger / Postman</text>
+<rect x="550" y="70" width="190" height="80" rx="14" fill="#edf2f7" stroke="#2b6cb0" stroke-width="2"/>
+<text x="645" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#2d3748">백엔드</text>
+<text x="645" y="130" text-anchor="middle" font-size="14" fill="#2d3748">약속대로 응답</text>
+<path d="M212 110 L276 110" stroke="#2b6cb0" stroke-width="3" fill="none"/><path d="M548 110 L484 110" stroke="#2b6cb0" stroke-width="3" fill="none"/>
+</svg>
