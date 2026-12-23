@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<rect width="760" height="300" fill="#fbfbfb"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#2d3748">Counter는 rate()로, 응답 시간은 histogram_quantile()로 본다</text>
+<rect x="20" y="50" width="350" height="230" rx="14" fill="#edf2f7" stroke="#2b6cb0" stroke-width="2"/>
+<text x="195" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6cb0">Counter = 계속 쌓이는 값</text>
+<polyline points="45,240 95,225 145,205 195,180 245,150 295,120 345,90" fill="none" stroke="#2d3748" stroke-width="3"/>
+<text x="195" y="262" text-anchor="middle" font-size="12" fill="#2d3748">lms_payment_results_total (누적)</text>
+<text x="195" y="100" text-anchor="middle" font-size="12" fill="#c53030">그대로 보면 올라가기만 한다</text>
+<text x="195" y="120" text-anchor="middle" font-size="12" fill="#2f855a">rate(...[1m]) = 초당 얼마나 늘었나</text>
+<rect x="390" y="50" width="350" height="230" rx="14" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/>
+<text x="565" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#dd6b20">bucket = 구간별 개수</text>
+<rect x="420" y="200" width="40" height="40" fill="#2b6cb0"/><rect x="470" y="150" width="40" height="90" fill="#2b6cb0"/><rect x="520" y="130" width="40" height="110" fill="#2b6cb0"/><rect x="570" y="190" width="40" height="50" fill="#2b6cb0"/><rect x="620" y="226" width="40" height="14" fill="#dd6b20"/><rect x="670" y="234" width="40" height="6" fill="#dd6b20"/>
+<text x="565" y="262" text-anchor="middle" font-size="12" fill="#2d3748">응답 시간 구간 (le)</text>
+<text x="565" y="100" text-anchor="middle" font-size="12" fill="#2d3748">평균은 느린 꼬리를 숨긴다</text>
+<text x="565" y="120" text-anchor="middle" font-size="12" fill="#2f855a">p95 = 95%가 이 안에 끝남 (구간 안에서 비율로 어림)</text>
+</svg>

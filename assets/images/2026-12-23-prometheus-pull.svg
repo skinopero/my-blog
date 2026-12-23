@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="'Segoe UI','Apple SD Gothic Neo',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<rect width="760" height="300" fill="#fbfbfb"/>
+<text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#2d3748">Prometheus가 5초마다 가져가서(pull) 시간 축에 쌓는다</text>
+<rect x="20" y="60" width="210" height="130" rx="14" fill="#edf2f7" stroke="#2d3748" stroke-width="2"/>
+<text x="125" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#2d3748">LMS 앱</text>
+<text x="125" y="112" text-anchor="middle" font-size="12" fill="#2d3748">Micrometer가 숫자를 세고</text>
+<text x="125" y="132" text-anchor="middle" font-size="12" fill="#2b6cb0">:8081/actuator/prometheus</text>
+<text x="125" y="152" text-anchor="middle" font-size="12" fill="#2d3748">에 "이름{라벨} 값"을 내보낸다</text>
+<rect x="280" y="60" width="210" height="130" rx="14" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/>
+<text x="385" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#dd6b20">Prometheus :9090</text>
+<text x="385" y="112" text-anchor="middle" font-size="12" fill="#2d3748">scrape_interval 5s</text>
+<text x="385" y="132" text-anchor="middle" font-size="12" fill="#2d3748">시간과 함께 저장 (TSDB)</text>
+<text x="385" y="152" text-anchor="middle" font-size="12" fill="#2d3748">PromQL로 질문한다</text>
+<rect x="540" y="60" width="200" height="130" rx="14" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+<text x="640" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#2f855a">Grafana</text>
+<text x="640" y="112" text-anchor="middle" font-size="12" fill="#2d3748">PromQL 결과를</text>
+<text x="640" y="132" text-anchor="middle" font-size="12" fill="#2d3748">한 화면 대시보드로 보여 준다</text>
+<path d="M280 110 L232 110" stroke="#2d3748" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="256" y="102" text-anchor="middle" font-size="11" fill="#2d3748">GET</text>
+<path d="M540 125 L492 125" stroke="#2d3748" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="516" y="117" text-anchor="middle" font-size="11" fill="#2d3748">질문</text>
+<rect x="20" y="215" width="720" height="62" rx="12" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="380" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">앱은 "내보내기만", 가져가는 쪽은 Prometheus</text>
+<text x="380" y="262" text-anchor="middle" font-size="12" fill="#2d3748">앱이 꺼지면 up = 0 으로 알 수 있고, 자바 코드는 Micrometer에만 의존해서 바꿀 것이 없다</text>
+</svg>

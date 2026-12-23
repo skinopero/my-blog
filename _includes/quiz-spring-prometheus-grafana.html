@@ -1,0 +1,135 @@
+<div id="sppromgraf-quiz">
+<div class="qz-q" data-idx="1">
+<div class="qz-head"><span class="qz-num">1</span><span class="qz-text">Actuator만 쓸 때(<code>/actuator/metrics</code>)와 비교해 Prometheus를 더하면 새로 할 수 있는 일은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">지금 값을 볼 수 있다</button>
+<button class="qz-opt" data-correct="true">시간 축에 쌓인 값으로 "언제부터 느려졌나"를 볼 수 있다</button>
+<button class="qz-opt">서버가 더 빨라진다</button>
+<button class="qz-opt">코드가 자동으로 고쳐진다</button>
+</div>
+<div class="qz-explain">Actuator는 지금 이 순간의 값만 보여 준다. Prometheus가 주기적으로 가져가 시간과 함께 저장한다.</div>
+</div>
+<div class="qz-q" data-idx="2">
+<div class="qz-head"><span class="qz-num">2</span><span class="qz-text">Prometheus가 앱의 숫자를 얻는 방식은?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">앱이 Prometheus로 보낸다(push)</button>
+<button class="qz-opt" data-correct="true">Prometheus가 정해진 주소를 주기적으로 가져간다(pull)</button>
+<button class="qz-opt">DB를 직접 읽는다</button>
+<button class="qz-opt">로그 파일을 읽는다</button>
+</div>
+<div class="qz-explain">앱은 <code>/actuator/prometheus</code>에 내보내기만 하고, Prometheus가 scrape_interval마다 가져간다.</div>
+</div>
+<div class="qz-q" data-idx="3">
+<div class="qz-head"><span class="qz-num">3</span><span class="qz-text"><code>prometheus.yml</code>의 lms job에서 targets가 8080이 아니라 <code>localhost:8081</code>인 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">오타라서</button>
+<button class="qz-opt" data-correct="true">Actuator는 관리 포트(8081)에만 열려 있어서</button>
+<button class="qz-opt">8080은 Prometheus가 쓰는 포트라서</button>
+<button class="qz-opt">8081이 더 빨라서</button>
+</div>
+<div class="qz-explain">API 포트는 수강생에게, 관리 포트는 운영자·모니터링 도구에게만 연다.</div>
+</div>
+<div class="qz-q" data-idx="4">
+<div class="qz-head"><span class="qz-num">4</span><span class="qz-text">앱 코드를 바꾸지 않고 Prometheus 형식으로 내보낼 수 있는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">Prometheus가 자바 코드를 분석해서</button>
+<button class="qz-opt" data-correct="true">코드가 Micrometer에만 의존하고 레지스트리 의존성만 더하면 되기 때문</button>
+<button class="qz-opt">Actuator가 자동으로 변환해서</button>
+<button class="qz-opt">Grafana가 변환해서</button>
+</div>
+<div class="qz-explain"><code>micrometer-registry-prometheus</code>를 runtimeOnly로 추가하고 <code>prometheus</code> 엔드포인트를 연다.</div>
+</div>
+<div class="qz-q" data-idx="5">
+<div class="qz-head"><span class="qz-num">5</span><span class="qz-text">수업에서 <code>scrape_interval</code>을 5초로 둔 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt" data-correct="true">기본값(1분)이면 그래프가 너무 늦게 움직이기 때문(운영에서는 15초~1분)</button>
+<button class="qz-opt">5초가 최소값이라서</button>
+<button class="qz-opt">Prometheus가 5초만 지원해서</button>
+<button class="qz-opt">보안 때문에</button>
+</div>
+<div class="qz-explain">가져가는 간격이 짧을수록 저장량과 부하가 늘어난다.</div>
+</div>
+<div class="qz-q" data-idx="6">
+<div class="qz-head"><span class="qz-num">6</span><span class="qz-text">계속 쌓이기만 하는 Counter(<code>lms_payment_results_total</code>)를 볼 때 쓰는 함수는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt" data-correct="true"><code>rate()</code>로 최근 구간의 초당 증가량을 본다</button>
+<button class="qz-opt">그대로 합계만 본다</button>
+<button class="qz-opt"><code>delete()</code></button>
+<button class="qz-opt"><code>up()</code></button>
+</div>
+<div class="qz-explain">Counter는 우상향이라 속도(초당 얼마나 늘었나)로 읽어야 지금 상태가 보인다.</div>
+</div>
+<div class="qz-q" data-idx="7">
+<div class="qz-head"><span class="qz-num">7</span><span class="qz-text">실제 응답 시간이 3.0초인데 <code>histogram_quantile(0.95, ...)</code>가 3.2초쯤 나오는 이유는?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">계산 오류다</button>
+<button class="qz-opt" data-correct="true">구간(bucket) 안에서 비율로 어림하기 때문이다</button>
+<button class="qz-opt">네트워크 지연 때문이다</button>
+<button class="qz-opt">Grafana가 더해서</button>
+</div>
+<div class="qz-explain">평균(<code>_sum ÷ _count</code>)은 정확히 3.0이지만, 평균은 느린 꼬리를 숨기므로 p95를 같이 본다.</div>
+</div>
+<div class="qz-q" data-idx="8">
+<div class="qz-head"><span class="qz-num">8</span><span class="qz-text"><code>up{job="lms"}</code>의 결과가 0이면?</span></div>
+<div class="qz-opts">
+<button class="qz-opt">앱이 빠르다</button>
+<button class="qz-opt" data-correct="true">Prometheus가 lms를 가져가지 못하고 있다(앱이 꺼졌거나 포트·주소가 틀렸다)</button>
+<button class="qz-opt">결제가 실패했다</button>
+<button class="qz-opt">Grafana가 꺼졌다</button>
+</div>
+<div class="qz-explain"><code>/targets</code> 페이지의 <code>lastError</code>를 확인한다.</div>
+</div>
+<button class="qz-reset" id="sppromgraf-reset-btn">다시 풀기</button>
+</div>
+<style>
+#sppromgraf-quiz{margin:1.5rem 0;font-family:inherit}
+#sppromgraf-quiz .qz-q{border:2px solid #2B180A;border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1.1rem;background:#fff}
+#sppromgraf-quiz .qz-head{display:flex;align-items:center;gap:.6rem;font-weight:800;margin-bottom:.9rem;font-size:1.02rem}
+#sppromgraf-quiz .qz-num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid #2B180A;font-size:.85rem;flex:none}
+#sppromgraf-quiz .qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+#sppromgraf-quiz .qz-opt{text-align:left;padding:.65rem .9rem;border:2px solid #ccc;border-radius:8px;background:#fafafa;cursor:pointer;font-size:.9rem;font-family:inherit;color:#2B180A;transition:transform .1s}
+#sppromgraf-quiz .qz-opt:hover{border-color:#FF2E88}
+#sppromgraf-quiz .qz-q.answered .qz-opt{cursor:default;pointer-events:none}
+#sppromgraf-quiz .qz-opt.qz-correct{background:#dff5e6;border-color:#188A5E;font-weight:800}
+#sppromgraf-quiz .qz-opt.qz-wrong{background:#fde2e2;border-color:#E0554E}
+#sppromgraf-quiz .qz-explain{display:none;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed #E2C89F;font-size:.9rem;line-height:1.7;color:#5C4025}
+#sppromgraf-quiz .qz-q.answered .qz-explain{display:block}
+#sppromgraf-quiz .qz-reset{display:block;margin:.5rem auto 0;padding:.6rem 1.4rem;border:2px solid #2B180A;border-radius:999px;background:#FFDD7A;font-weight:800;cursor:pointer;font-family:inherit}
+@media (max-width:520px){#sppromgraf-quiz .qz-opts{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var quiz = document.getElementById('sppromgraf-quiz');
+  if (!quiz) return;
+  var questions = quiz.querySelectorAll('.qz-q');
+  questions.forEach(function(q){
+    var opts = q.querySelectorAll('.qz-opt');
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (q.classList.contains('answered')) return;
+        q.classList.add('answered');
+        var isCorrect = btn.getAttribute('data-correct') === 'true';
+        if (isCorrect) {
+          btn.classList.add('qz-correct');
+        } else {
+          btn.classList.add('qz-wrong');
+          var correctBtn = q.querySelector('[data-correct="true"]');
+          if (correctBtn) correctBtn.classList.add('qz-correct');
+        }
+      });
+    });
+  });
+  var resetBtn = document.getElementById('sppromgraf-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      questions.forEach(function(q){
+        q.classList.remove('answered');
+        q.querySelectorAll('.qz-opt').forEach(function(btn){
+          btn.classList.remove('qz-correct', 'qz-wrong');
+        });
+      });
+      quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>
